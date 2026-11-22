@@ -242,7 +242,7 @@ const relatedResources = [
 ];
 ```
 
-**Or inline in the article text (`10_keyword-article.md` equivalent):**
+**Or inline in the article text:**
 
 ```
 For timed competitive practice beyond daily MCQs, try the

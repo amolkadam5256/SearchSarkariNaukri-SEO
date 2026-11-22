@@ -24,7 +24,7 @@
 | [`SearchSarkariNaukri-Keyword-List-899.xlsx`](SearchSarkariNaukri-Keyword-List-899.xlsx) | 899 keywords — primary target list |
 | [`SearchSarkariNaukri_Keyword_Research.xlsx`](SearchSarkariNaukri_Keyword_Research.xlsx) | Full keyword research data |
 | [`www.searchsarkarinaukri.com_SearchPerformanceOverview_All_8_7_2026.csv`](www.searchsarkarinaukri.com_SearchPerformanceOverview_All_8_7_2026.csv) | GSC search performance export (July–Aug 2026) |
-| [`BLOG_ITI_GOVERNMENT_JOBS_MAHARASHTRA_2026.md`](BLOG_ITI_GOVERNMENT_JOBS_MAHARASHTRA_2026.md) | Sample blog content for ITI govt jobs |
+| [`SOURCE_BLOG_MAHARASHTRA_2026.md`](agents/07_OnPage_SEO/00_NewBlog/ALL_BLOGS/22_iti-government-jobs-trade-apprenticeship-guide/SOURCE_BLOG_MAHARASHTRA_2026.md) | Archived reference draft for the ITI jobs cluster; verify before reuse |
 | [`ACCOUNT_SETUP_IMPLEMENTATION_GUIDE.docx`](ACCOUNT_SETUP_IMPLEMENTATION_GUIDE.docx) | GA4 / GSC / analytics account setup guide |
 | [`SearchSarkariNaukri_Enterprise_SEO_Master_Documentation.docx`](SearchSarkariNaukri_Enterprise_SEO_Master_Documentation.docx) | Enterprise SEO master documentation |
 | [`SEO_Performance_Audit_07_08_26.pptx`](SEO_Performance_Audit_07_08_26.pptx) | SEO performance audit presentation (Aug 2026) |
