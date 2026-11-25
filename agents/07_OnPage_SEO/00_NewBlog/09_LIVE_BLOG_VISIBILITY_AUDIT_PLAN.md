@@ -69,7 +69,7 @@ A 200 response is only one check; confirm the visible page content as well. Resp
 | 32 | [Daily UPSC and MPSC Quiz Assessment](ALL_BLOGS/32_daily-upsc-mpsc-quiz-assessment-2026/) | `/daily-assessment` (special product page, not a `/blogs/` URL) | Pending | Pending | Pending |
 | 33 | [Gazetted Officer Attestation 2026](ALL_BLOGS/33_gazetted-officer-attestation-2026/) | `/blogs/gazetted-officer-attestation-2026` | Pending | Pending | Pending |
 | 34 | [Gazetted Officer in India 2026](ALL_BLOGS/34_gazetted-officer-in-india-2026/) | `/blogs/gazetted-officer-in-india-2026` | Pending | Pending | Pending |
-| 35 | [Government Job Medical Test in India](ALL_BLOGS/35_government-job-medical-test-india/) | `/blogs/government-job-medical-test-india` | Pending | Pending | Pending |
+| 35 | [Government Job Medical Test in India](ALL_BLOGS/35_government-job-medical-test-india/) | `/blogs/government-job-medical-test-india` | Not listed in archive snapshot checked 2026-11-22 | Exact URL inaccessible to web checker; HTTP/content not confirmed | **Pending: verify in browser/CMS; not confirmed live** | Archive checked 2026-11-22; [archive](https://www.searchsarkarinaukri.com/blogs), [target URL](https://www.searchsarkarinaukri.com/blogs/government-job-medical-test-india) |
 | 36 | [Government Jobs in Pune 2026](ALL_BLOGS/36_government-jobs-in-pune-2026/) | `/blogs/government-jobs-in-pune-2026` | Pending | Pending | Pending |
 | 37 | [IOCL Data Entry Operator Recruitment 2026](ALL_BLOGS/37_iocl-data-entry-operator-recruitment-2026/) | `/blogs/iocl-data-entry-operator-recruitment-2026` | Pending | Pending | Pending |
 | 38 | [Sarkari Naukri 2026: Latest Government Jobs in India](ALL_BLOGS/38_sarkari-naukri-latest-government-jobs-india/) | `/blogs/sarkari-naukri-latest-government-jobs-india` | Pending | Pending | Pending |
@@ -77,10 +77,11 @@ A 200 response is only one check; confirm the visible page content as well. Resp
 ## Completion summary
 
 - Total topics: 38
-- Checked: 0
-- Live and matching: 0
-- Live with issues: 0
-- Not found / likely unpublished: 0
+- Public checks attempted: 1 (partial; topic #35 only)
+- Confirmed live and matching: 0
+- Confirmed live with issues: 0
+- Confirmed not found / unpublished: 0
+- Pending definitive outcome: 38 (topic #35 requires direct/CMS verification; 37 topics not checked)
 - Google indexing checked: 0
 
 Update these counts only after recording evidence for each row. For a definitive deployment history or unpublished determination, compare against CMS records; for Google indexing, use Search Console.

@@ -13,6 +13,8 @@
 | Schema draft | `07_SCHEMA_JSONLD.md` |
 | Final release gates | `09_COMPLETE_AUDIT_CHECKLIST.md` |
 
+See the workspace-level [publish and all-blog audit handoff](../../10_DEVELOPER_PUBLISH_AND_AUDIT_HANDOFF.md) for release gates and the 38-topic live-site audit.
+
 ## Import and implementation
 1. Check existing articles for overlap and confirm canonical intent before creating a new route.
 2. Import only the reader-facing copy from `01_BLOG.md`; do not import package notes or audit checklist.

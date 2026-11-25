@@ -17,7 +17,7 @@ Each numbered blog folder contains Markdown files only.
 | 09 | Railway ITI Recruitment in Maharashtra 2026 | [`09_railway-iti-recruitment-maharashtra-2026`](09_railway-iti-recruitment-maharashtra-2026/) |
 | 10 | UPI Charges From October 2026 | [`10_upi-charges-october-2026`](10_upi-charges-october-2026/) |
 | 11 | 12th Pass Sarkari Naukri 2026 | [`11_12th-pass-sarkari-naukri-2026`](11_12th-pass-sarkari-naukri-2026/) |
-| 12 | Age Limit for Government Jobs 2026 | [`12_age-limit-government-jobs-2026`](12_age-limit-government-jobs-2026/) |
+| 12 | Government Job Age Limit in India: Rules and Relaxation | [`12_age-limit-government-jobs-2026`](12_age-limit-government-jobs-2026/) |
 | 13 | Bank Apprentice Jobs 2026 | [`13_bank-apprentice-jobs-2026`](13_bank-apprentice-jobs-2026/) |
 | 14 | RRB NTPC Graduate Recruitment 2026 | [`14_rrb-ntpc-graduate-recruitment-2026`](14_rrb-ntpc-graduate-recruitment-2026/) |
 | 15 | SSC CHSL 2026 Apply Online Guide | [`15_ssc-chsl-2026-apply-online-guide`](15_ssc-chsl-2026-apply-online-guide/) |

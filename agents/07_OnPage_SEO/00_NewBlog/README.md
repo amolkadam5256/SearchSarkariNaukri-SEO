@@ -19,3 +19,7 @@ All creation, research, writing, SEO, development, publishing, and QA rules are 
 ## Live visibility audit
 
 Use [the live blog visibility audit plan](09_LIVE_BLOG_VISIBILITY_AUDIT_PLAN.md) to check public availability and track evidence for all 38 blog topics.
+
+## Developer handoff
+
+Use [the publish and audit handoff](10_DEVELOPER_PUBLISH_AND_AUDIT_HANDOFF.md) to publish blog #35 after its release gates pass, then audit all 38 library topics and report missing checklist items with evidence.
