@@ -44,3 +44,4 @@ Each numbered blog folder contains Markdown files only.
 | 36 | Government Jobs in Pune 2026 | [`36_government-jobs-in-pune-2026`](36_government-jobs-in-pune-2026/) |
 | 37 | IOCL Data Entry Operator Recruitment 2026 | [`37_iocl-data-entry-operator-recruitment-2026`](37_iocl-data-entry-operator-recruitment-2026/) |
 | 38 | Sarkari Naukri 2026: Latest Government Jobs in India | [`38_sarkari-naukri-latest-government-jobs-india`](38_sarkari-naukri-latest-government-jobs-india/) |
+| 39 | Government Job Salary Structure in India: Basic Pay, Pay Level, DA, HRA, TA and In-Hand Salary Explained (refresh existing URL) | [`39_government-job-salary-structure-india`](39_government-job-salary-structure-india/) |

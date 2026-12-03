@@ -15,7 +15,9 @@ This folder is the implementation handoff for adding Meta Pixel through the site
 
 ## Current state
 
-This repository contains SEO/marketing documentation and GTM exports, not the live website application source. The exported GTM container has a paused Meta base tag with a placeholder Pixel ID. The analytics audit also reported that ordinary user sessions did not load GTM/GA4. Therefore this pack prepares the site installation but does not claim that the Pixel is installed or receiving data. Complete the deployment steps in the site application and live GTM account, then attach evidence to the status and QA documents.
+The 2 December 2026 release report supplied for this task records Pixel `1692368949192231` live in the site code since 13:42 IST, with loading gated on **Accept all**. It reports 16/16 production checks passing, `PageView` on eligible pages and `ViewContent` on job-detail pages. This workspace contains documentation and GTM exports, not the live website source or authenticated Meta account; the report evidence has not been independently reproduced here. See `04_IMPLEMENTATION_STATUS.md` for the remaining dataset-setting action and consent-aware Pixel Helper steps.
+
+The GTM JSON export is an older blueprint with a paused placeholder Meta tag. Do not import or enable it for this release: the production Pixel is reported as directly installed in site code, and adding it through GTM could duplicate events or bypass consent.
 
 ## Site classification and messaging
 

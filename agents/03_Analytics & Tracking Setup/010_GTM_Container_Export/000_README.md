@@ -8,6 +8,8 @@
 >
 > **Version:** 1.0
 
+> **Production status note (2 Dec 2026):** The repository export is a blueprint, not the live Meta installation. A release report supplied to the SEO team records Pixel `1692368949192231` installed directly in site code and consent-gated on **Accept all**. Keep the export's Meta tag paused; do not import or activate it as a second Pixel. See `../../10_Paid_Marketing/01_Meta_Ads/01_Installation/04_IMPLEMENTATION_STATUS.md`.
+
 ---
 
 # 1. What This Folder Contains
@@ -52,7 +54,7 @@ These are intentionally left as placeholders because the source documentation do
 |---|---|---|---|
 | `TAG - Clarity - Install` | `REPLACE_WITH_CLARITY_PROJECT_ID` | Paused | Get a Clarity Project ID, update the Custom HTML tag, unpause |
 | `TAG - Google Ads - Conversion (Reserved)` | `REPLACE_WITH_ADS_CONVERSION_ID` / `REPLACE_WITH_ADS_CONVERSION_LABEL` | Paused | Create the conversion action in Google Ads, unpause |
-| `TAG - Meta - Base Code (Reserved)` | `REPLACE_WITH_META_PIXEL_ID` | Paused | Get a Meta Pixel ID, replace the boilerplate `fbq` init code with Meta's actual current base code, unpause |
+| `TAG - Meta - Base Code (Reserved)` | `REPLACE_WITH_META_PIXEL_ID` | Paused in this export; not the production tag | Do not activate for the current release. Production Pixel is reported as directly installed in site code; a separate GTM install would risk duplicate events and bypass consent. |
 | `TAG - Consent - Google Consent Update` | Fires on `TR - Login` | Paused | This is a stand-in trigger only. Wire to your real CMP's consent-update event (e.g., `cmp_consent_update`) once a CMP is implemented — see `08_CONVERSIONS.md` §14 (Deduplication) and `02_TRACKING_REQUIREMENTS.md` §17 (Consent Requirements) |
 
 Everything else (GA4 config, all 20 GA4 event tags, Consent Default, all variables/triggers/folders) is fully wired and ready to publish as-is.

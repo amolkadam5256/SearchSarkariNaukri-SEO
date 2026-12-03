@@ -58,3 +58,18 @@ For each case verify GTM's fired/not-fired tags, browser network requests to Met
 | Privacy owner | | | |
 | Site owner | | | |
 
+
+## Reported production release — 2 December 2026
+
+The user-provided release report excerpt records Pixel `1692368949192231` switched on at 13:42 IST, direct in site code, with 16/16 live checks passing. It reports `PageView` and job-page `ViewContent`, only after **Accept all** consent. Decline and **Analytics only** must produce no Meta requests.
+
+| Follow-up | Status |
+|---|---|
+| Independent Pixel Helper check after fresh-session **Accept all** | Pending; browser extension is not available in this workspace |
+| Decline / Analytics only checks | Reported as passing; reproduce only if release evidence review requires it |
+| Disable Automatic advanced matching in dataset settings | Owner action pending; reported ON at release time |
+| Disable Track events automatically without code | Owner action pending; reported ON at release time |
+| Confirm both dataset settings and public configuration after change | Pending |
+| Duplicate prevention | Keep the GTM-export Meta tag paused; production is reported as direct site code |
+
+Do not treat this summary as a substitute for the complete attached release report or for direct confirmation in Events Manager. Record the account owner's completion date and non-sensitive confirmation here after the settings change.

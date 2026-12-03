@@ -1,9 +1,9 @@
 # Meta Pixel Site Installation Runbook
 
-**Implementation route:** Website → Google Tag Manager → Meta Pixel  
-**Site:** `https://www.searchsarkarinaukri.com/`  
-**GTM container documented in this repository:** `GTM-TC789H5W`  
-**Status:** Not confirmed installed on ordinary site traffic
+**Current production report:** Direct site-code installation; Pixel `1692368949192231`; live since 2 Dec 2026 13:42 IST; consent-gated on **Accept all**.
+**Site:** `https://www.searchsarkarinaukri.com/`
+**GTM container documented in this repository:** `GTM-TC789H5W`
+**Important:** This runbook was written as a GTM implementation plan. Do not follow its GTM installation/activation steps for the already-released Pixel. Keep the exported GTM Meta tag paused to avoid a duplicate or a consent bypass. See `04_IMPLEMENTATION_STATUS.md` for live-state notes and remaining account-owner actions.
 
 ## 1. What this installation does
 
