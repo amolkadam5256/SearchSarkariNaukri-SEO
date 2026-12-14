@@ -1,61 +1,25 @@
 # FAQ
 
-## What is the main purpose of Download Admit Card and Exam Day Checklist?
+## How do I download a government job admit card?
+Open the recruiting authority's official website, select the correct examination and stage, follow its candidate-login instructions, and save the available admit-card PDF. The portal and credentials vary by exam.
 
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
+## When is a government exam admit card released?
+There is no single release schedule for all examinations. Check the official exam notice and candidate portal for the release date and availability window.
 
-## Who should read this download admit card exam day checklist guide?
+## What should I check after downloading my admit card?
+Check your name, photograph, roll or registration number, examination name and stage, date, shift, reporting and entry times, full centre address, and all printed instructions.
 
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
+## What should I do if there is an error on my admit card?
+Keep the original PDF unchanged and report the error promptly through the official helpdesk or process stated in the examination notice. Correction options depend on the authority and exam.
 
-## Which official website should candidates check first?
+## Is an exam-city intimation slip the same as an admit card?
+No. A city-intimation slip may provide advance city information, while the admit card or e-call letter carries the admission details and instructions. Follow the specific recruitment notice to confirm what document is required for entry.
 
-Candidates should check the recruiting body's official website first. If the article mentions a department, commission, railway board, state portal or apprenticeship portal, the final notification on that official domain should be treated as the source of truth.
+## Can I show the admit card on my phone at the exam centre?
+Do not assume a phone copy is accepted. Follow the examination instructions; some authorities require a printed copy and prohibit phones at the venue.
 
-## How can candidates avoid applying through fake links?
+## What documents should I carry to the examination?
+Carry the printed admit card, the original photo ID specified or accepted in the notice, and any additional photograph, declaration, certificate or permitted stationery required for that examination.
 
-Use only official domains, avoid shortened links from messages, and do not share OTPs, passwords or payment details on unofficial pages. If a link asks for unusual fees or personal details before showing a notification, verify it from the official website.
-
-## Which documents should be kept ready before applying?
-
-Keep identity proof, education certificates, caste or category certificate if applicable, domicile if required, photograph, signature, disability certificate if applicable, experience proof and payment receipt ready. The exact list must match the official notification.
-
-## How should candidates confirm eligibility before submitting a form?
-
-Read the official notification and compare your age, qualification, category, nationality, experience and physical or medical standards where applicable. Do not rely only on summaries because relaxation rules can differ by post and department.
-
-## What should candidates do if the official notification changes?
-
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
-
-## Can reserved-category candidates rely on general age-limit information?
-
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
-
-## Is Search Sarkari Naukri an official government website?
-
-No. Search Sarkari Naukri is not an official government website. It should guide candidates to understand updates and workflows, while final decisions must be based on official notifications and official portals.
-
-## How often should candidates check for updates?
-
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
-
-## What is the safest way to save application proof?
-
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
-
-## Where should candidates check admit card updates?
-
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
-
-## Where should candidates check result or merit list updates?
-
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
-
-## Can candidates apply for more than one government job at the same time?
-
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
-
-## What should be checked before paying any application fee?
-
-Candidates should use this answer as practical guidance and confirm final recruitment-specific details from the official notification. Dates, fees, vacancy counts, relaxation rules and selection stages can change by post, department and category.
+## Can I change my allotted examination centre?
+Centre-change rules are authority- and examination-specific. Check the official notice or helpdesk; do not travel to a different venue unless the authority formally changes your allotment.

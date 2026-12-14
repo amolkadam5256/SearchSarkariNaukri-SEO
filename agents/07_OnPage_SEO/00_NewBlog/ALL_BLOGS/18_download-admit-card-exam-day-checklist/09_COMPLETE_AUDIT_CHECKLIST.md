@@ -1,15 +1,14 @@
 # Complete Audit Checklist
 
-| Requirement | Status | Evidence/fix | Responsible role |
-|---|---|---|---|
-| Read source DOCX | PASS | DOCX extracted by generator. | Editorial |
-| Direct opening answer | PASS | 01_BLOG.md includes Quick Answer near top. | Editorial |
-| 15+ FAQs | PASS | 05_FAQ.md and article include 15 FAQs. | Editorial |
-| Exactly one primary CTA | PASS | CTA appears once in article and 08 file. | Editorial |
-| 20-30 useful internal destinations | PASS | 24 relevant destinations selected. | Editorial |
-| Official external sources | PENDING | Official sources listed; live page status/canonical must be checked at publish. | Developer/CMS |
-| No invented vacancies/dates/salaries | PASS | Draft uses verification placeholders and forbids unsupported claims. | Editorial |
-| Published-page status | PENDING | No deployment or CMS publish performed. | Developer/CMS |
-| Indexing/Search Console | PENDING | Requires GSC access. | Developer/CMS |
-| Mobile performance | PENDING | Requires live URL after publish. | Developer/CMS |
-| Google structured-data guidance | PASS | Uses BlogPosting/BreadcrumbList/FAQPage draft with visible FAQ condition. | Editorial |
+| Requirement | Status | Evidence / remaining action |
+|---|---|---|
+| Existing intent and route reviewed | PASS | Update existing #18 admit-card guide; preserve `/blogs/download-admit-card-exam-day-checklist`. |
+| User-provided source read and integrated | PASS | Full source guide incorporated into `01_BLOG.md`, edited for clarity and route consistency. |
+| Direct answer and scannable checklist | PASS | Opening answer, quick checklist and contents navigation in `01_BLOG.md`. |
+| Authority procedures sourced | PASS | Official UPSC, RRB CEN example, IBPS FAQ and SSC links in `04_EXTERNAL_SOURCES.md`. Recheck on deployment. |
+| SEO metadata aligned with topic and route | PASS | `02_SEO_METADATA.md`; no new competing slug recommended. |
+| Internal links | PENDING | Proposed contextual routes in `03_INTERNAL_LINKS.md`; verify route status during implementation. |
+| Visible FAQ and schema alignment | PASS / PENDING implementation | Eight useful FAQs documented. Add FAQPage only if visible questions and answers match exactly. |
+| Featured image | USER ASSET PROVIDED / UPLOAD PENDING | Use the supplied image per `08_IMAGES_AND_CTA.md`; developer must upload it and set its real URL. |
+| CMS implementation | PENDING | Developer handoff in `10_DEVELOPER_INSTRUCTIONS.md`; no site deployment performed. |
+| Sitemap and URL inspection | PENDING | Confirm after release; draft is not evidence of publication or indexing. |
