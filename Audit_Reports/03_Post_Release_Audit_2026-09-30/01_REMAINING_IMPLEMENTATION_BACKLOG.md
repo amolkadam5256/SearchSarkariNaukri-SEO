@@ -8,7 +8,7 @@
 
 | ID | Item | Owner | Spec / file |
 |----|------|-------|-------------|
-| R-SLUG-01 | Legacy job URLs where **slug text ≠ job ID content** (e.g. Canara slug + `--5015` serves NHSRCL). Enforce: load by ID, **301** to `canonicalSlug` when path wrong. | Dev | `02_STALE_JOB_SLUG_ROUTING.md`, `SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md` R2 |
+| R-SLUG-01 | Legacy job URLs where **slug text ≠ job ID content** (e.g. Canara slug + `--5015` serves NHSRCL). Enforce: load by ID, **301** to `canonicalSlug` when path wrong. | Dev | `02_STALE_JOB_SLUG_ROUTING.md`, `Audit_Reports/02_SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md` R2 |
 | R-EDIT-01 | **3 duplicate job pairs** — mark one duplicate each: SBI 6147/6142, 6146/6144, NMU Jalgaon 6687/6280 | Editor | `06_DUPLICATE_JOB_RECORDS_EDITOR_TASK.md` |
 
 ---
@@ -44,7 +44,7 @@
 
 - [x] `IMPLEMENTATION_INDEX.md` route for guide  
 - [x] `live_seo_regression_check.py` JOB_SAMPLES  
-- [ ] Optional: copy PDF evidence into repo `10_Post_Release_Audit_2026-09-30/evidence/` (manual)
+- [ ] Optional: copy PDF evidence into repo `Audit_Reports/03_Post_Release_Audit_2026-09-30/evidence/` (manual)
 
 ---
 

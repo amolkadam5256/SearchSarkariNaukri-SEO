@@ -24,7 +24,7 @@
 - Editorial fixes audit: `00_Blog_Error/00_FINAL_SEO_AUDIT_REPORT.md`
 - Template rules: `TECHNICAL_TEMPLATE/blog-template-instructions.md`
 - Cluster map: `00_GSC_AEO_BLOG_CLUSTER_INDEX.md`
-- Site-wide non-blog backlog: `../10_Post_Release_Audit_2026-09-30/09_DEVELOPER_PENDING_IMPLEMENTATION_INSTRUCTIONS.md`
+- Site-wide non-blog backlog: `Audit_Reports/03_Post_Release_Audit_2026-09-30/09_DEVELOPER_PENDING_IMPLEMENTATION_INSTRUCTIONS.md`
 
 ---
 
@@ -109,8 +109,8 @@ Until P0 is verified in headless Chrome, treat **all `/blogs/*` as NOT INDEXING 
 
 ### 3.5 Known non-blog production issues (affects blog CTAs)
 
-- [ ] **JOB-SLUG-5015:** Wrong job body on some stale slugs — see `../10_Post_Release_Audit_2026-09-30/02_STALE_JOB_SLUG_ROUTING.md`.
-- [ ] Run `SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` after deploy (`py -3` on Windows if `python` missing).
+- [ ] **JOB-SLUG-5015:** Wrong job body on some stale slugs — see `Audit_Reports/03_Post_Release_Audit_2026-09-30/02_STALE_JOB_SLUG_ROUTING.md`.
+- [ ] Run `Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` after deploy (`py -3` on Windows if `python` missing).
 
 ---
 
@@ -290,7 +290,7 @@ Use this as **QA script** — record Pass/Fail in deploy ticket.
 
 ## 7. Regression automation (extend recommended)
 
-Current script: `SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` — **does not yet test blog canonicals**.
+Current script: `Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` — **does not yet test blog canonicals**.
 
 **Developer task BLOG-QA-001:** Add function `check_blog_canonical(slugs: list[str])`:
 

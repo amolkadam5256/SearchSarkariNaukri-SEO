@@ -3,7 +3,7 @@
 **Audit date:** 29 September 2026  
 **Property:** https://www.searchsarkarinaukri.com/  
 **GSC snapshot (user-provided):** 12 web-search clicks · 497 indexed · 2,196 not indexed · Breadcrumbs 22 valid · Job Postings 0 valid / 0 invalid · Core Web Vitals: no field data  
-**Evidence:** Live URL checks (29 Sep 2026) + August 2026 full crawl (`SEO_Audit_Review_2026-08-25`) + GSC issue packages (`.agents/00_Issues_reports/02_Issue_29_August/`)  
+**Evidence:** Live URL checks (29 Sep 2026) + August 2026 full crawl (`Audit_Reports/01_SEO_Audit_Review_2026-08-25`) + GSC issue packages (`.agents/00_Issues_reports/02_Issue_29_August/`)  
 **Production app (not in this repo):** `C:\Users\Administrator\Projects\SakariNaukariN` per remediation notes  
 
 **UI rule:** All fixes must be additive or corrective only — no visual redesign, no deletion of useful content or pages.
@@ -12,7 +12,7 @@
 
 **Fix handoff (step-by-step):** [`01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md`](01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md)  
 **Tracker:** [`FIX_TRACKER_NO_DELETE.csv`](FIX_TRACKER_NO_DELETE.csv)  
-**Verify live:** `python SEO_Audit_Review_2026-09-29/live_seo_regression_check.py`
+**Verify live:** `python Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py`
 
 **Implementation status (29 Sep 2026):** Live site still shows **sitemap 500** and **job slug/content mismatch** — fixes must be applied on production app **`SakariNaukariN`** (not present in this SEO docs repo). Re-apply patterns from Aug 25 remediation where regressions occurred.
 

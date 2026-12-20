@@ -29,7 +29,7 @@ Important: use `/districts/pune`, not `/district/pune`. Existing live crawl evid
 
 ## 3. Current Destination Evidence
 
-Local audit evidence from `SEO_Audit_Review_2026-08-25/outputs/raw-crawl-data/url-audit-all.csv` shows:
+Local audit evidence from `Audit_Reports/01_SEO_Audit_Review_2026-08-25/outputs/raw-crawl-data/url-audit-all.csv` shows:
 
 - Destination URL: `https://www.searchsarkarinaukri.com/districts/pune`
 - HTTP status: 200

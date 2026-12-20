@@ -17,4 +17,4 @@ Start here: **`00_LIVE_RELEASE_VERIFICATION_AUDIT.md`**
 
 External evidence: `C:\Users\abc\Downloads\SSN_SEO_Fixes_Live_2026-09-30.pdf`
 
-Regression script (updated samples): `SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` → **PASS** as of 1 Oct 2026.
+Regression script (updated samples): `Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` → **PASS** as of 1 Oct 2026.

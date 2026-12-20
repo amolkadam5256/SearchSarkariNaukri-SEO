@@ -31,5 +31,5 @@ The site is an independent job and career-information portal with exam-preparati
 - Meta conversion principles: `../../../03_Analytics & Tracking Setup/007_CONVERSIONS.md`
 - GTM tag specification: `../../../03_Analytics & Tracking Setup/005_TAGS.md`
 - GTM export notes and placeholders: `../../../03_Analytics & Tracking Setup/010_GTM_Container_Export/000_README.md`
-- Site analytics audit: `../../../../../SEO_Audit_Review_2026-08-25/outputs/final-reports/13-analytics-tracking-audit-REPORT.md`
+- Site analytics audit: `Audit_Reports/01_SEO_Audit_Review_2026-08-25/outputs/final-reports/13-analytics-tracking-audit-REPORT.md`
 

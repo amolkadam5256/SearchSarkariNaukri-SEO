@@ -5,7 +5,7 @@ Google Search Console attachment reports Excluded by noindex tag with 56 affecte
 Important evidence note: the pasted attachment text exposes 10 URL examples from the GSC table, not the full 56 spreadsheet rows. This folder therefore contains 56 page remediation files made from:
 
 - 10 visible GSC example URLs from the pasted export.
-- 46 supplemental local crawl URLs with indexability/noindex evidence from SEO_Audit_Review_2026-08-25/outputs/raw-crawl-data/url-audit-all.csv.
+- 46 supplemental local crawl URLs with indexability/noindex evidence from Audit_Reports/01_SEO_Audit_Review_2026-08-25/outputs/raw-crawl-data/url-audit-all.csv.
 
 Use the source field inside each file before changing production. Replace supplemental candidates with the remaining exact GSC rows if the full spreadsheet export becomes available.
 

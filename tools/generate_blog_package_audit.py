@@ -11,7 +11,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path.cwd()
 NEW_BLOG = ROOT / ".agents" / "07_OnPage_SEO" / "00_NewBlog"
 PACKAGE = NEW_BLOG / "Search_Sarkari_Naukri_Complete_Blog_Package"
-CRAWL = ROOT / "SEO_Audit_Review_2026-08-25" / "outputs" / "raw-crawl-data"
+CRAWL = ROOT / "Audit_Reports/01_SEO_Audit_Review_2026-08-25" / "outputs" / "raw-crawl-data"
 TODAY = date.today().isoformat()
 SITE = "https://www.searchsarkarinaukri.com"
 

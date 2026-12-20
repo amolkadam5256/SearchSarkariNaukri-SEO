@@ -52,4 +52,4 @@ So `--5015` in the path is authoritative for **which row loads**, but the **path
 
 ## Reference
 
-`SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md` — section R2
+`Audit_Reports/02_SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md` — section R2

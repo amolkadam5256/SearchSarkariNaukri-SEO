@@ -24,10 +24,10 @@ Use these repository materials as leads and cross-checks, not as current live tr
 
 - `agents/05_Sitemap/00_MASTER_ALL_URLS.md` — 1,202 sitemap URLs across 11 sitemap files, dated 10 August 2026. This is a historical URL inventory; recrawl the current sitemap and application routes.
 - `agents/06_Keywords/00_MASTER_KEYWORD_DIRECTORY.md` — 1,286-keyword, 16-cluster baseline dated 10 August 2026. Its counts and demand are not current search-volume measurements. Reconcile the candidate terms to current Search Console/keyword data and the live page map.
-- `SEO_Audit_Review_2026-08-25/` — prior full crawl, specialist reports, screenshots, evidence, and remediation record. Keep original snapshot counts as historical.
-- `SEO_Audit_Review_2026-09-29/` — later live regression audit and remediation plan; it reported critical sitemap/job-routing issues at that time. Recheck live before using those as current findings.
+- `Audit_Reports/01_SEO_Audit_Review_2026-08-25/` — prior full crawl, specialist reports, screenshots, evidence, and remediation record. Keep original snapshot counts as historical.
+- `Audit_Reports/02_SEO_Audit_Review_2026-09-29/` — later live regression audit and remediation plan; it reported critical sitemap/job-routing issues at that time. Recheck live before using those as current findings.
 - `agents/07_OnPage_SEO/09_Sitewide_Audit/` — detailed audit scope, checklists, guardrails, and two-pass acceptance criteria.
-- `agents/07_OnPage_SEO/10_Post_Release_Audit_2026-09-30/` — release follow-up and open backlog; status is time-bound and must be revalidated.
+- `Audit_Reports/03_Post_Release_Audit_2026-09-30/` — release follow-up and open backlog; status is time-bound and must be revalidated.
 - `agents/07_OnPage_SEO/09_Sitewide_Audit/README.md` — specifically warns that a completed instruction package is not evidence of a completed audit and that the reported Nanded Talathi release evidence needs fresh verification.
 
 Historical reports contain conflicting snapshots because the site changed between audits. Never combine their counts into one “current” total. For the fresh run, timestamp the source, crawl, exports, sample, and status of any account-only data.

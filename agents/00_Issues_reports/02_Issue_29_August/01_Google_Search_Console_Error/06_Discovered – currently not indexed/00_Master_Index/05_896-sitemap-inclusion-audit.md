@@ -18,8 +18,8 @@ Scope: 896 URLs
 
 ## Files Checked
 
-- `SEO_Audit_Review_2026-08-25\outputs\raw-crawl-data\raw-sitemap-admit-cards.xml`
-- `SEO_Audit_Review_2026-08-25\outputs\raw-crawl-data\sitemap-urls-full-list.csv`
+- `Audit_Reports\01_SEO_Audit_Review_2026-08-25\outputs\raw-crawl-data\raw-sitemap-admit-cards.xml`
+- `Audit_Reports\01_SEO_Audit_Review_2026-08-25\outputs\raw-crawl-data\sitemap-urls-full-list.csv`
 
 ## Output File
 

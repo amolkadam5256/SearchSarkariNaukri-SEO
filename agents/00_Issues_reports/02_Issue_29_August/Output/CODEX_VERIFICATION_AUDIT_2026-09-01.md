@@ -67,7 +67,7 @@ Verdict: `PARTIALLY VERIFIED / NOT 100% PROVABLE FROM THIS WORKSPACE`
    Only audit/report/documentation folders are present at the workspace root:
    - `.agents`
    - `.git`
-   - `SEO_Audit_Review_2026-08-25`
+   - `Audit_Reports/01_SEO_Audit_Review_2026-08-25`
 
 4. Because the website source is absent, this audit cannot verify actual implementation items such as:
    - HTTP status behavior

@@ -13,13 +13,13 @@
 
 | File / Folder | What It Contains |
 |---|---|
-| [`SEO_Audit_Review_2026-08-25/`](SEO_Audit_Review_2026-08-25/) | Full SEO/AEO/GEO audit from Aug 25, 2026 — crawl data, screenshots, reports |
-| [`SEO_Audit_Review_2026-08-25/outputs/final-reports/`](SEO_Audit_Review_2026-08-25/outputs/final-reports/) | Executive summary across all 13 audit areas |
-| [`SEO_Audit_Review_2026-08-25/outputs/remediation/`](SEO_Audit_Review_2026-08-25/outputs/remediation/) | What developers fixed, deployed and verified in Aug 2026 |
-| [`SEO_Audit_Review_2026-09-29/COMPLETE_SEO_GEO_AEO_AUDIT_AND_FIX_PLAN.md`](SEO_Audit_Review_2026-09-29/COMPLETE_SEO_GEO_AEO_AUDIT_AND_FIX_PLAN.md) | Sep 29 full audit — critical problems, fix plan, validation |
-| [`SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md`](SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md) | Step-by-step developer fix handoff (P0 regressions) |
-| [`SEO_Audit_Review_2026-09-29/FIX_TRACKER_NO_DELETE.csv`](SEO_Audit_Review_2026-09-29/FIX_TRACKER_NO_DELETE.csv) | Finding-by-finding before/after status tracker |
-| [`SEO_Audit_Review_2026-09-29/live_seo_regression_check.py`](SEO_Audit_Review_2026-09-29/live_seo_regression_check.py) | Run live validation: `python SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` |
+| [`Audit_Reports/01_SEO_Audit_Review_2026-08-25/`](Audit_Reports/01_SEO_Audit_Review_2026-08-25/) | Full SEO/AEO/GEO audit from Aug 25, 2026 — crawl data, screenshots, reports |
+| [`Audit_Reports/01_SEO_Audit_Review_2026-08-25/outputs/final-reports/`](Audit_Reports/01_SEO_Audit_Review_2026-08-25/outputs/final-reports/) | Executive summary across all 13 audit areas |
+| [`Audit_Reports/01_SEO_Audit_Review_2026-08-25/outputs/remediation/`](Audit_Reports/01_SEO_Audit_Review_2026-08-25/outputs/remediation/) | What developers fixed, deployed and verified in Aug 2026 |
+| [`Audit_Reports/02_SEO_Audit_Review_2026-09-29/COMPLETE_SEO_GEO_AEO_AUDIT_AND_FIX_PLAN.md`](Audit_Reports/02_SEO_Audit_Review_2026-09-29/COMPLETE_SEO_GEO_AEO_AUDIT_AND_FIX_PLAN.md) | Sep 29 full audit — critical problems, fix plan, validation |
+| [`Audit_Reports/02_SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md`](Audit_Reports/02_SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md) | Step-by-step developer fix handoff (P0 regressions) |
+| [`Audit_Reports/02_SEO_Audit_Review_2026-09-29/FIX_TRACKER_NO_DELETE.csv`](Audit_Reports/02_SEO_Audit_Review_2026-09-29/FIX_TRACKER_NO_DELETE.csv) | Finding-by-finding before/after status tracker |
+| [`Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py`](Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py) | Run live validation: `python Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` |
 | [`tools/generate_blog_package_audit.py`](tools/generate_blog_package_audit.py) | Blog SEO audit generator script |
 | [`SearchSarkariNaukri-Keyword-List-899.xlsx`](Data_Exports/01_Keyword_Research/SearchSarkariNaukri-Keyword-List-899.xlsx) | 899 keywords — primary target list |
 | [`SearchSarkariNaukri_Keyword_Research.xlsx`](Data_Exports/01_Keyword_Research/SearchSarkariNaukri_Keyword_Research.xlsx) | Full keyword research data |
@@ -167,7 +167,7 @@
 - [ ] **4.6** Separate overlapping pages targeting the same intent — avoid cannibalization between job category pages
 - [ ] **4.7** Research Hindi, Marathi, and English query variations — sarkari naukri, सरकारी नोकरी, Maharashtra jobs, etc.
 - [ ] **4.8** Identify seasonal demand: MPSC exam cycle, UPSC calendar, admit cards, results — publish timely pages before exam events
-- [ ] **4.9** Study competitor page structures and content gaps — see `SEO_Audit_Review_2026-09-29/02_COMPETITOR_MYSARKARINAUKRI_SUMMARY.md`
+- [ ] **4.9** Study competitor page structures and content gaps — see `Audit_Reports/02_SEO_Audit_Review_2026-09-29/02_COMPETITOR_MYSARKARINAUKRI_SUMMARY.md`
 - [ ] **4.10** Prioritize topics by relevance, opportunity, traffic potential, business value
 - [ ] **4.11** Create dedicated landing pages only when serving distinct user need — MPSC, Railway, 10th pass jobs, Banking hubs already exist; strengthen them
 - [ ] **4.12** Avoid creating pages solely for minor keyword variations — no thin programmatic variants
@@ -505,7 +505,7 @@
 | P0-R3 | Fix JobPosting schema (0 valid) | Job schema template | Rich Results Test on 1 active job |
 | P0-R4 | Fix 613 job 404s | Jobs module, redirects table | GSC 404 export decreases |
 
-**Validation script:** `python SEO_Audit_Review_2026-09-29/live_seo_regression_check.py`
+**Validation script:** `python Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py`
 
 ---
 

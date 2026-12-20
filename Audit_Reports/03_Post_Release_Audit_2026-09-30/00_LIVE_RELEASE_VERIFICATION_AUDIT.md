@@ -67,7 +67,7 @@ This is **not** fixed by updating the regression script alone. Routing/canonical
 After updating `JOB_SAMPLES` to `--6681` and `--6682`, run:
 
 ```bash
-py -3 SEO_Audit_Review_2026-09-29/live_seo_regression_check.py
+py -3 Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py
 ```
 
 Expected: **PASS** for samples + sitemap/robots checks (unless new live regressions appear).
@@ -78,7 +78,7 @@ Expected: **PASS** for samples + sitemap/robots checks (unless new live regressi
 
 1. `IMPLEMENTATION_INDEX.md` — guide route → `/guide/government-jobs-2026`
 2. `live_seo_regression_check.py` — sample job URLs → real Canara IDs
-3. New folder `10_Post_Release_Audit_2026-09-30/` — backlog + implementation briefs for open items
+3. New folder `Audit_Reports/03_Post_Release_Audit_2026-09-30/` — backlog + implementation briefs for open items
 4. `04_CANDIDATE_GUIDANCE_2026/PAGE_COPY.md` — optional expansion sections + link corrections aligned with live site
 
 ---

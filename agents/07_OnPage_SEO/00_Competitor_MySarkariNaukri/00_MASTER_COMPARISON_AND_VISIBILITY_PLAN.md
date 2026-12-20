@@ -81,7 +81,7 @@
 
 ### P0 — Before content expansion (blocking rankings)
 
-1. Fix job ID/slug/content mismatch (see `SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md`).
+1. Fix job ID/slug/content mismatch (see `Audit_Reports/02_SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md`).
 2. Fix sitemap HTTP 500 / resubmit GSC.
 3. Active JobPosting on valid active jobs only.
 

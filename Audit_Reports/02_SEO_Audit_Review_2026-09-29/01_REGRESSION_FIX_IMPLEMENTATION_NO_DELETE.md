@@ -5,7 +5,7 @@
 **Rule:** Do **not** delete any content, page, section, job, URL, DB row, image, or nav/footer link. Only **add**, **update**, **correct**, **redirect**, **noindex**, or **exclude from sitemap** while **keeping the live page**. Full policy: `.agents/07_OnPage_SEO/09_Developer_Implementation_Pack/00_NO_DELETE_POLICY.md`
 
 **Production codebase:** `C:\Users\Administrator\Projects\SakariNaukariN` (API + frontend + prerender + sitemap routes).  
-**Reference (working baseline):** `SEO_Audit_Review_2026-08-25/outputs/remediation/DEVELOPER-REMEDIATION-REPORT.md`
+**Reference (working baseline):** `Audit_Reports/01_SEO_Audit_Review_2026-08-25/outputs/remediation/DEVELOPER-REMEDIATION-REPORT.md`
 
 ---
 
@@ -44,7 +44,7 @@ curl -sI https://www.searchsarkarinaukri.com/sitemap-jobs.xml
    - Emit valid `<urlset>` with no URLs only if your validator allows (Aug audit failed XSD on empty urlset).
 3. **Include rules (unchanged from remediation):** only canonical, **200**, indexable URLs; **exclude** expired jobs from **job sitemap feed only** — pages stay live.
 4. **Dates:** clamp `lastmod`; never future dates.
-5. After deploy: run `SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` and resubmit sitemap in GSC.
+5. After deploy: run `Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` and resubmit sitemap in GSC.
 
 ### Files to inspect (typical names in SakariNaukariN)
 

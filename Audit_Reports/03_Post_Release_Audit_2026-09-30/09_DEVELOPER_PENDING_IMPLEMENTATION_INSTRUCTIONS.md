@@ -23,7 +23,7 @@
 | Nav/footer/homepage links to above | Header, footer, homepage sections |
 
 **Regression check (SEO repo):**  
-`py -3 SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` → expect **PASS** after your P0 fix (samples use job IDs `--6681`, `--6682`).
+`py -3 Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` → expect **PASS** after your P0 fix (samples use job IDs `--6681`, `--6682`).
 
 ---
 
@@ -88,15 +88,15 @@ GET /jobs/canara-bank-graduate-apprentice-recruitment-2026-west-bengal-apply-onl
 Run from SEO repo after deploy:
 
 ```bash
-py -3 SEO_Audit_Review_2026-09-29/live_seo_regression_check.py
+py -3 Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py
 ```
 
 Optional one-off audit script: fetch all published job IDs; if any internal link or sitemap loc slug ≠ canonicalSlug, log for cleanup.
 
 ### Reference docs
 
-- `10_Post_Release_Audit_2026-09-30/02_STALE_JOB_SLUG_ROUTING.md`
-- `SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md` (section R2)
+- `Audit_Reports/03_Post_Release_Audit_2026-09-30/02_STALE_JOB_SLUG_ROUTING.md`
+- `Audit_Reports/02_SEO_Audit_Review_2026-09-29/01_REGRESSION_FIX_IMPLEMENTATION_NO_DELETE.md` (section R2)
 
 ---
 
@@ -273,7 +273,7 @@ Homepage §63 urgent strip depends on this feed — implement after EN data pipe
 
 **Live URL:** `/guide/government-jobs-2026` (~830 words)
 
-**Copy to paste:** `10_Post_Release_Audit_2026-09-30/03_GUIDE_PAGE_COPY_EXPANSION.md`
+**Copy to paste:** `Audit_Reports/03_Post_Release_Audit_2026-09-30/03_GUIDE_PAGE_COPY_EXPANSION.md`
 
 Developer: append new H2 sections via CMS or static content source; update `dateModified`; extend FAQPage schema if new FAQs added.
 
@@ -316,7 +316,7 @@ Developer: append new H2 sections via CMS or static content source; update `date
 3. **P2:** Homepage featured high-vacancy block (`64_*` spec).  
 4. **After TR/SEO:** UT pages, women jobs page, §62 chips, PDF button, EN hub, guide copy paste.
 
-**Test:** `SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` → PASS.
+**Test:** `Audit_Reports/02_SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` → PASS.
 
 **Policy:** No deletes — see `00_NO_DELETE_POLICY.md`.
 

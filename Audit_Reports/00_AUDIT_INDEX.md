@@ -1,0 +1,27 @@
+# Audit Reports — SearchSarkariNaukri
+
+All audit reports for https://www.searchsarkarinaukri.com/ in one place, oldest first. **The latest audit is 04 (14 Dec 2026)** — work from that one first.
+
+| # | Audit | Date | What it contains | Start here |
+| --- | --- | --- | --- | --- |
+| 01 | [Full SEO / AEO / GEO audit](01_SEO_Audit_Review_2026-08-25/) | 25 Aug 2026 | 13 specialist reports (technical, on-page, sitemap, schema, media, performance, AEO, GEO, E-E-A-T, off-page, hreflang, accessibility, analytics), raw crawl data, screenshots, developer remediation report | [00-EXECUTIVE-SUMMARY-REPORT.md](01_SEO_Audit_Review_2026-08-25/outputs/final-reports/00-EXECUTIVE-SUMMARY-REPORT.md) |
+| 02 | [Regression + competitor audit](02_SEO_Audit_Review_2026-09-29/) | 29 Sep 2026 | Live regressions (sitemap 500, wrong job slugs, JobPosting, 404 jobs), MySarkariNaukri competitor audit, fix tracker, live regression check script | [COMPLETE_SEO_GEO_AEO_AUDIT_AND_FIX_PLAN.md](02_SEO_Audit_Review_2026-09-29/COMPLETE_SEO_GEO_AEO_AUDIT_AND_FIX_PLAN.md) |
+| 03 | [Post-release audit](03_Post_Release_Audit_2026-09-30/) | 30 Sep 2026 | Live verification of the 30 Sep release, remaining backlog, developer pending-work instructions | [00_LIVE_RELEASE_VERIFICATION_AUDIT.md](03_Post_Release_Audit_2026-09-30/00_LIVE_RELEASE_VERIFICATION_AUDIT.md) |
+| 04 | [Complete sitewide audit — SEO & UI fix plan](04_Sitewide_Audit_2026-12-14/) | 14 Dec 2026 | 37 SEO & UI findings, one step-by-step fix file each (3 Critical, 12 High, 15 Medium, 7 Low), fix tracker, team share message | [00_MASTER_INDEX.md](04_Sitewide_Audit_2026-12-14/00_MASTER_INDEX.md) |
+
+## Kept outside this folder (on purpose)
+
+| Location | Why it stays there |
+| --- | --- |
+| [`../00_Master_Docs/COMPLETE_SITEWIDE_AUDIT_PLAYBOOK.md`](../00_Master_Docs/COMPLETE_SITEWIDE_AUDIT_PLAYBOOK.md) | The playbook (method) used for the 14 Dec audit — a master document, not a report |
+| [`../agents/07_OnPage_SEO/09_Sitewide_Audit/`](../agents/07_OnPage_SEO/09_Sitewide_Audit/) | Instructions and checklists for running a sitewide audit — not a report |
+| [`../agents/00_Issues_reports/00_Old_Issue/01_audit/`](../agents/00_Issues_reports/00_Old_Issue/01_audit/) | The prompt and seed findings used to produce audit 01 — kept with the old issue history |
+| [`../agents/00_Issues_reports/02_Issue_29_August/`](../agents/00_Issues_reports/02_Issue_29_August/) | Search Console and Bing error fixes (issue work, not an audit report) |
+| `../_Archive/Audit_2026-12-14_Backend_API_Security_Out_of_SEO_Scope/` | 8 backend/security findings from audit 04 — **local only, not in GitHub** |
+| `04_Sitewide_Audit_2026-12-14/00_Source_Audit_PDF/` | Original 14 Dec audit PDF — **local only, not in GitHub** (contains security details) |
+
+## Rules when adding a new audit
+
+1. New folder here: `NN_<Type>_Audit_YYYY-MM-DD/` (next number, date of the audit).
+2. Put a `00_MASTER_INDEX.md` or `README.md` in it, and add one row to the table above.
+3. Never put security details (open routes, vulnerabilities, personal data) in this repository — it is public.
