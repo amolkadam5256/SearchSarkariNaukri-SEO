@@ -1,7 +1,7 @@
 # Share messages — Sitewide Audit 14 Dec 2026 (SEO & UI)
 
-Folder link (after merge to main, replace `seo-audit-2026-12-14` with `main`):
-https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/seo-audit-2026-12-14/agents/00_Issues_reports/03_Sitewide_Audit_2026-12-14
+Folder link:
+https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/main/agents/00_Issues_reports/03_Sitewide_Audit_2026-12-14
 
 ---
 
@@ -14,7 +14,7 @@ Hi team,
 The full sitewide audit of www.searchsarkarinaukri.com (14 Dec 2026) is complete. 9,915 URLs were checked, 1,095 pages were tested in a browser on desktop and phone, and 30 pages were fact-checked against official notices.
 
 I have turned every SEO and UI finding into its own step-by-step fix file:
-https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/seo-audit-2026-12-14/agents/00_Issues_reports/03_Sitewide_Audit_2026-12-14
+https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/main/agents/00_Issues_reports/03_Sitewide_Audit_2026-12-14
 
 Start with `00_MASTER_INDEX.md`. Each file has the problem, where it happens, root cause, fix steps, acceptance tests and a sign-off table. Please update `FIX_TRACKER.csv` as you go.
 
@@ -53,7 +53,7 @@ Growthik Media
 ## 2. Short WhatsApp version
 
 Hi team 👋 The 14 Dec SearchSarkariNaukri sitewide audit is done. 37 SEO & UI fixes, one step-by-step file each:
-https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/seo-audit-2026-12-14/agents/00_Issues_reports/03_Sitewide_Audit_2026-12-14
+https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/main/agents/00_Issues_reports/03_Sitewide_Audit_2026-12-14
 
 Start with 00_MASTER_INDEX.md. Top priority this week:
 1) Department pages showing wrong jobs (AUD-002)
