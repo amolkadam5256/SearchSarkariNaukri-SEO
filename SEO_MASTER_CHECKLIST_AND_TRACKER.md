@@ -21,14 +21,14 @@
 | [`SEO_Audit_Review_2026-09-29/FIX_TRACKER_NO_DELETE.csv`](SEO_Audit_Review_2026-09-29/FIX_TRACKER_NO_DELETE.csv) | Finding-by-finding before/after status tracker |
 | [`SEO_Audit_Review_2026-09-29/live_seo_regression_check.py`](SEO_Audit_Review_2026-09-29/live_seo_regression_check.py) | Run live validation: `python SEO_Audit_Review_2026-09-29/live_seo_regression_check.py` |
 | [`tools/generate_blog_package_audit.py`](tools/generate_blog_package_audit.py) | Blog SEO audit generator script |
-| [`SearchSarkariNaukri-Keyword-List-899.xlsx`](SearchSarkariNaukri-Keyword-List-899.xlsx) | 899 keywords — primary target list |
-| [`SearchSarkariNaukri_Keyword_Research.xlsx`](SearchSarkariNaukri_Keyword_Research.xlsx) | Full keyword research data |
-| [`www.searchsarkarinaukri.com_SearchPerformanceOverview_All_8_7_2026.csv`](www.searchsarkarinaukri.com_SearchPerformanceOverview_All_8_7_2026.csv) | GSC search performance export (July–Aug 2026) |
+| [`SearchSarkariNaukri-Keyword-List-899.xlsx`](Data_Exports/01_Keyword_Research/SearchSarkariNaukri-Keyword-List-899.xlsx) | 899 keywords — primary target list |
+| [`SearchSarkariNaukri_Keyword_Research.xlsx`](Data_Exports/01_Keyword_Research/SearchSarkariNaukri_Keyword_Research.xlsx) | Full keyword research data |
+| [`www.searchsarkarinaukri.com_SearchPerformanceOverview_All_8_7_2026.csv`](Data_Exports/02_Search_Console_Exports/www.searchsarkarinaukri.com_SearchPerformanceOverview_All_8_7_2026.csv) | GSC search performance export (July–Aug 2026) |
 | [`SOURCE_BLOG_MAHARASHTRA_2026.md`](agents/07_OnPage_SEO/00_NewBlog/ALL_BLOGS/22_iti-government-jobs-trade-apprenticeship-guide/SOURCE_BLOG_MAHARASHTRA_2026.md) | Archived reference draft for the ITI jobs cluster; verify before reuse |
-| [`ACCOUNT_SETUP_IMPLEMENTATION_GUIDE.docx`](ACCOUNT_SETUP_IMPLEMENTATION_GUIDE.docx) | GA4 / GSC / analytics account setup guide |
-| [`SearchSarkariNaukri_Enterprise_SEO_Master_Documentation.docx`](SearchSarkariNaukri_Enterprise_SEO_Master_Documentation.docx) | Enterprise SEO master documentation |
-| [`SEO_Performance_Audit_07_08_26.pptx`](SEO_Performance_Audit_07_08_26.pptx) | SEO performance audit presentation (Aug 2026) |
-| [`SearchSarkariNaukri_SEO_Performance_Report_27_Aug2026.pptx`](SearchSarkariNaukri_SEO_Performance_Report_27_Aug2026.pptx) | SEO performance report deck (Aug 27, 2026) |
+| [`ACCOUNT_SETUP_IMPLEMENTATION_GUIDE.docx`](00_Master_Docs/ACCOUNT_SETUP_IMPLEMENTATION_GUIDE.docx) | GA4 / GSC / analytics account setup guide |
+| [`SearchSarkariNaukri_Enterprise_SEO_Master_Documentation.docx`](00_Master_Docs/SearchSarkariNaukri_Enterprise_SEO_Master_Documentation.docx) | Enterprise SEO master documentation |
+| [`SEO_Performance_Audit_07_08_26.pptx`](Report/August/SEO_Performance_Audit_07_08_26.pptx) | SEO performance audit presentation (Aug 2026) |
+| [`SearchSarkariNaukri_SEO_Performance_Report_27_Aug2026.pptx`](Report/August/SearchSarkariNaukri_SEO_Performance_Report_27_Aug2026.pptx) | SEO performance report deck (Aug 27, 2026) |
 
 ---
 
@@ -162,7 +162,7 @@
 - [ ] **4.1** Build a keyword map for every main URL — use 899 keyword list + GSC Performance queries
 - [ ] **4.2** Identify informational, navigational, commercial, and transactional intent per page
 - [ ] **4.3** Research queries using GSC, keyword tools, and SERP analysis — use GSC export CSV
-- [ ] **4.4** Map primary and secondary keywords to relevant pages — use `SearchSarkariNaukri_Keyword_Research.xlsx`
+- [ ] **4.4** Map primary and secondary keywords to relevant pages — use `Data_Exports/01_Keyword_Research/SearchSarkariNaukri_Keyword_Research.xlsx`
 - [ ] **4.5** Identify long-tail queries and question-based searches — quiz, exam eligibility, admit card, result queries
 - [ ] **4.6** Separate overlapping pages targeting the same intent — avoid cannibalization between job category pages
 - [ ] **4.7** Research Hindi, Marathi, and English query variations — sarkari naukri, सरकारी नोकरी, Maharashtra jobs, etc.
@@ -419,7 +419,7 @@
 
 ### 16. Analytics, Conversion & Monitoring (14 items)
 
-- [ ] **16.1** Verify GA4 tracking on all pages — see `ACCOUNT_SETUP_IMPLEMENTATION_GUIDE.docx`
+- [ ] **16.1** Verify GA4 tracking on all pages — see `00_Master_Docs/ACCOUNT_SETUP_IMPLEMENTATION_GUIDE.docx`
 - [ ] **16.2** Set up organic traffic goal in GA4 — track clicks from GSC
 - [ ] **16.3** Track quiz completions as GA4 conversion event
 - [ ] **16.4** Track "Apply Now" external link clicks as GA4 events

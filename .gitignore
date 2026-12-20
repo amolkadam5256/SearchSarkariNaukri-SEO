@@ -1,0 +1,7 @@
+# Kept local only — contains security details (not for a public repo)
+agents/00_Issues_reports/03_Sitewide_Audit_2026-12-14/00_Source_Audit_PDF/
+_Archive/Audit_2026-12-14_Backend_API_Security_Out_of_SEO_Scope/
+
+# Office lock files and macOS junk
+~$*
+.DS_Store
