@@ -1,6 +1,6 @@
 # Share messages — Indexing Audit 23 Dec 2026
 
-Folder: https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/seo-audit-2026-12-23/Audit_Reports/05_Indexing_Audit_2026-12-23
+Folder: https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/main/Audit_Reports/05_Indexing_Audit_2026-12-23
 
 ## 1. Email / Slack
 
@@ -21,7 +21,7 @@ Please fix these first:
 Then: blog page 2 shows page 1 (IDX-05), /index.html duplicates the homepage (IDX-06), and the remaining items in the tracker.
 
 Audit, steps and code:
-https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/seo-audit-2026-12-23/Audit_Reports/05_Indexing_Audit_2026-12-23
+https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/main/Audit_Reports/05_Indexing_Audit_2026-12-23
 
 Start with 01_DEVELOPER_FIX_INSTRUCTIONS.md. The code examples need adapting to our codebase. Please test on a private copy and take a backup before release. Afterwards, run "python3 check_indexing.py" and send me the output.
 
@@ -44,6 +44,6 @@ Please fix first:
 4) Same PDF uploaded up to 27 times: keep one copy
 
 Steps, code and test script:
-https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/seo-audit-2026-12-23/Audit_Reports/05_Indexing_Audit_2026-12-23
+https://github.com/amolkadam5256/SearchSarkariNaukri-SEO/tree/main/Audit_Reports/05_Indexing_Audit_2026-12-23
 
 Test and take a backup before going live, then run check_indexing.py and send me the result. Please share your estimate 🙏
