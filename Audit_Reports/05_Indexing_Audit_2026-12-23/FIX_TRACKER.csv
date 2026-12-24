@@ -1,0 +1,13 @@
+ID,Priority,Finding,Owner,Approved,Status,Fixed date,Recheck date,Notes
+IDX-01,High,robots.txt hides noindex and canonical tags,Developer,,Not started,,,Corrected file ready
+IDX-02,High,Blog tags and categories link to blocked search URLs,Developer,,Not started,,,
+IDX-03,High,Category canonicals point to noindexed department pages,Developer + SEO,,Not started,,,Depends on AUD-002
+IDX-04,High,Same PDF uploaded for every job record,Developer,,Not started,,,PDF noindex needs SEO approval
+IDX-05,Medium,Blog page 2 returns page 1,Developer,,Not started,,,
+IDX-06,Medium,/index.html is a duplicate homepage,Developer,,Not started,,,
+IDX-07,Medium,Weak thin and duplicate sitemap pages,Content + Developer,,Not started,,,
+IDX-08,Medium,Noindexed pages still linked,SEO,,Not started,,,Needs Search Console URL export
+IDX-09,Medium,404 and soft 404 URLs need sorting,SEO + Developer,,Not started,,,Needs Search Console URL export
+IDX-10,Low,Internal links to redirects and redirect chains,Developer,,Not started,,,
+IDX-11,Low,Old SearchAction schema,Developer,,Not started,,,
+IDX-12,Low,Sitemap lastmod missing,Developer,,Not started,,,

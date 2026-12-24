@@ -1,0 +1,28 @@
+FAIL IDX-01 /jobs?search=Forest: noindex and crawlable, so Google can read it
+FAIL IDX-01 /login: noindex and crawlable, so Google can read it
+FAIL IDX-01 /register: noindex and crawlable, so Google can read it
+FAIL IDX-01 /dashboard: noindex and crawlable, so Google can read it
+FAIL IDX-01 /saved-jobs: noindex and crawlable, so Google can read it
+FAIL IDX-01 /my-saved-jobs: noindex and crawlable, so Google can read it
+FAIL IDX-01 /profile-setup: noindex and crawlable, so Google can read it
+FAIL IDX-01 /preferences: noindex and crawlable, so Google can read it
+FAIL IDX-01 /reminders: noindex and crawlable, so Google can read it
+FAIL IDX-01 /jobs?utm_source=x: crawlable
+FAIL IDX-01 /jobs?category=police: crawlable
+PASS IDX-01 /jobs: crawlable
+PASS IDX-01 /api/v1/og/x.png: crawlable
+PASS IDX-01 /admin/users: still blocked
+PASS IDX-01 /api/v1/jobs: still blocked
+FAIL IDX-02 /blogs?search=: noindex and crawlable
+FAIL IDX-02 blog post: loads, and has no internal ?search= links
+FAIL IDX-03 /jobs?category=ssc: canonical /department/ssc is indexable
+FAIL IDX-03 /jobs?category=upsc: canonical /department/upsc is indexable
+FAIL IDX-03 /jobs?category=mpsc: canonical /department/mpsc is indexable
+FAIL IDX-05 /blogs?page=2: lists different posts from page 1
+FAIL IDX-05 /blogs?page=2: canonical is itself
+FAIL IDX-06 /index.html: 301 to /
+FAIL IDX-11 home: old SearchAction schema removed
+PASS KEEP /jobs?utm_source=x: 200, canonical /jobs
+PASS KEEP /not-a-page-xyz: real 404
+
+6/26 passed
