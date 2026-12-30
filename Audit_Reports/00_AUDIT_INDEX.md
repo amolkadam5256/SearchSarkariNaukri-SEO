@@ -20,7 +20,7 @@ All audit reports for https://www.searchsarkarinaukri.com/ in one place, oldest 
 | --- | --- |
 | [`../00_Master_Docs/COMPLETE_SITEWIDE_AUDIT_PLAYBOOK.md`](../00_Master_Docs/COMPLETE_SITEWIDE_AUDIT_PLAYBOOK.md) | The playbook (method) used for the 14 Dec audit — a master document, not a report |
 | [`../agents/07_OnPage_SEO/09_Sitewide_Audit/`](../agents/07_OnPage_SEO/09_Sitewide_Audit/) | Instructions and checklists for running a sitewide audit — not a report |
-| [`../agents/00_Issues_reports/00_Old_Issue/01_audit/`](../agents/00_Issues_reports/00_Old_Issue/01_audit/) | The prompt and seed findings used to produce audit 01 — kept with the old issue history |
+| [`../_Archive/Old_Issue_Reports_Jun-Aug_2026/01_audit/`](../_Archive/Old_Issue_Reports_Jun-Aug_2026/01_audit/) | The prompt and seed findings used to produce audit 01 — kept with the old issue history |
 | [`../agents/00_Issues_reports/02_Issue_29_August/`](../agents/00_Issues_reports/02_Issue_29_August/) | Search Console and Bing error fixes (issue work, not an audit report) |
 | `../_Archive/Audit_2026-12-14_Backend_API_Security_Out_of_SEO_Scope/` | 8 backend/security findings from audit 04 — **local only, not in GitHub** |
 | `04_Sitewide_Audit_2026-12-14/00_Source_Audit_PDF/` | Original 14 Dec audit PDF — **local only, not in GitHub** (contains security details) |

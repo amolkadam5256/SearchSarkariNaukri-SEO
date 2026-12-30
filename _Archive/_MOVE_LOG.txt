@@ -1,0 +1,7 @@
+
+# 2026-12-30 archive unused files (undo: move each right side back to the left side)
+agents/04_Technical_SEO/_archive_old_2026-09-07 -> _Archive/Old_Working_Files_2026-09-07/04_Technical_SEO
+agents/07_OnPage_SEO/04_Jobs_Page/_archive_old_2026-09-07 -> _Archive/Old_Working_Files_2026-09-07/04_Jobs_Page
+agents/00_Issues_reports/00_Old_Issue -> _Archive/Old_Issue_Reports_Jun-Aug_2026
+agents/00_Issues_reports/02_Issue_29_August/02_Bing_Webmaster_Site_Scan/01_ERROR_Http_400_499_errors_old_evidence -> _Archive/Old_Bing_Evidence/01_ERROR_Http_400_499_errors_old_evidence
+agents/00_Issues_reports/02_Issue_29_August/02_Bing_Webmaster_Site_Scan/02_WARNING_Title_too_long_old_evidence -> _Archive/Old_Bing_Evidence/02_WARNING_Title_too_long_old_evidence
