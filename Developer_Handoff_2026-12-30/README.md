@@ -12,6 +12,7 @@ Site: https://www.searchsarkarinaukri.com/ · Prepared: 30 December 2026 · Scop
 | `AI_AGENT_BRIEF.md` | Short instructions for an AI coding assistant (rules, order, how to verify) |
 | `tasks.json` | Same 18 tasks, machine-readable (for AI tools / issue trackers) |
 | `tasks.csv` | Tracker: fill status, done date, verified by |
+| `DEVELOPER_TODO.md` | Week-by-week checklist with tick boxes |
 | `verify_fixes.sh` | Run after each deploy. Prints PASS / FAIL per task that can be tested from outside |
 
 ## 1. Site and stack (as known)
