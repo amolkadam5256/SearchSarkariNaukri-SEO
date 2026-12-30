@@ -5,3 +5,7 @@ _Archive/Audit_2026-12-14_Backend_API_Security_Out_of_SEO_Scope/
 # Office lock files and macOS junk
 ~$*
 .DS_Store
+
+# API keys never in git
+*-sa.json
+*service-account*.json

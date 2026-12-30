@@ -15,3 +15,5 @@ TEAM-05,P2,Manifest not linked; Marathi lang=en-IN,index.html / prerender,<link 
 TEAM-06,P2,Cookie + community prompt overlap on mobile,Mobile,Sequence prompts; never cover H1/Apply,Developer,Open,,
 GSC-08,High,Duplicate job pages (9 title groups),/jobs/...--11111 and --10828 (District Hospital Bhandara),301 newer duplicate to older; duplicate check at publish,Developer + Content,Open,,
 GROWTH-01,High,Homepage gets ~97% of clicks,/,Dedicated pages for top 20 homepage queries; CTR fixes; needs GSC data,Amol,Open,,
+GA4-01,High,GA4 has 0 key events; Search Console not linked to GA4,GA4 property searchsarkarinaukri,Mark apply_click / notification_download / whatsapp_join as key events; link Search Console in GA4 Admin,Amol + Developer,Open,,
+GROWTH-02,High,"Generic queries: 29K impressions, CTR <1% (sarkari naukri, sarkari job)",/,Improve homepage title/meta for generic terms; build hub pages for these queries,Amol + Content,Open,,

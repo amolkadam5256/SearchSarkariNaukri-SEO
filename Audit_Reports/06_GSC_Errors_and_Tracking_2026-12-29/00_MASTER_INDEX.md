@@ -9,6 +9,8 @@ Inputs:
 
 **Status: nothing on the live site has been changed.** The developer must apply the fixes. This folder continues [audit 05](../05_Indexing_Audit_2026-12-23/00_MASTER_INDEX.md). Its robots.txt, canonical and pagination fixes still stand and are not repeated here.
 
+**Live GSC + GA4 numbers (30 Dec): [05_GSC_GA4_Live_Data_2026-12-30.md](05_GSC_GA4_Live_Data_2026-12-30.md)**: 331 indexed, 4,290 not indexed; the 18 Dec spike was branded search; GA4 has 0 key events.
+
 ## 1. Search Console example URLs: live result today
 
 | URL (from GSC) | GSC said | Live 29 Dec | Verdict |

@@ -1,0 +1,12 @@
+KPI,Frequency,Source,Baseline (30 Dec 2026),Target (month 3),How measured
+AI brand mentions,Weekly,AI-visibility register (03),Not measured yet (no AI-engine API),Measured weekly,Mentions in main answer / answers captured
+AI citations (SSN URL cited),Weekly,AI-visibility register (03),Not measured yet,Measured weekly,Answers citing a searchsarkarinaukri.com URL
+Search visibility (16 fixed queries),Monthly,Firecrawl search MCP (02),2 of 16,6 of 16,SSN URL in top 10
+Competitor share of voice,Monthly,02 + 03,"testbook 11, freejobalert 6, majhinaukri 6, mahasarkar 5 (of 16)",SSN in top 5 domains,Domain count per query set
+AI referral traffic,Weekly,GA4 Data API (AI Assistant channel),171 sessions / 28 days,Grow month on month,sessionSource contains chatgpt/perplexity/gemini/copilot
+AI-generated leads,Monthly,GA4 key events by channel,0 (no key events set up),Tracked (>0),key events from AI Assistant sessions
+AI-attributed revenue,Monthly,GA4 / ad revenue,Not tracked,Define with client,–
+Technical GEO implementation,Monthly,Change gate (04),6 of 13 checks Pass,13 of 13,Pass count in 04 table
+Organic clicks (28 days),Weekly,GSC API,"6,130",Grow; non-homepage ≥500/month,searchAnalytics
+Non-branded click share,Monthly,GSC API queries,~10% (brand queries dominate),≥25%,--brand split in API report
+Indexed pages,Weekly,GSC (UI) + URL Inspection API sample,331 indexed / 4290 not,≥800 indexed,Page indexing report

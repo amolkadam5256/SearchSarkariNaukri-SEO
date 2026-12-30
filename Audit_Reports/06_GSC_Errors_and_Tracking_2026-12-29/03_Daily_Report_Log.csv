@@ -1,3 +1,3 @@
 ﻿Date,Clicks,Impressions,CTR %,Avg position,Homepage click share %,Indexed pages,Not indexed,404,noindex,Sitemap URLs OK,Live check errors,Notes
 2026-12-29,,,,,"~97.2 (roadmap, 28 days)",,,,,,"2 bugs (GSC-01, GSC-02)",GSC/GA4 not connected - fill from GSC manually until connected
-2026-12-30,,,,,,,,,,1252/1252,219 sitemap problems; 2 watchlist fails,dup titles 9; generic slugs 224; thin jobs 145; report daily_reports/2026-12-30.md
+2026-12-30,6130 (28d),67200 (28d),9.1,8.4,97.5,331,4290,131,2696,1252/1252,219 sitemap problems; 2 watchlist fails,dup titles 9; generic slugs 224; thin jobs 145; report daily_reports/2026-12-30.md; GSC/GA4 read manually in Chrome (Growthik account); 18 Dec spike = branded search; GA4 key events 0
