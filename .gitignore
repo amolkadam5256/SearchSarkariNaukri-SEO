@@ -9,3 +9,6 @@ _Archive/Audit_2026-12-14_Backend_API_Security_Out_of_SEO_Scope/
 # API keys never in git
 *-sa.json
 *service-account*.json
+
+# Share zips are built locally, not stored in git
+*.zip

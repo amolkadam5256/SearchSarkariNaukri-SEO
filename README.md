@@ -4,7 +4,7 @@ SEO working repository for https://www.searchsarkarinaukri.com/
 
 ## Audit reports
 
-All audits are in **[`Audit_Reports/`](Audit_Reports/00_AUDIT_INDEX.md)** — see [`00_AUDIT_INDEX.md`](Audit_Reports/00_AUDIT_INDEX.md). The latest is the **23 Dec 2026 indexing audit**: [Search Console fixes](Audit_Reports/05_Indexing_Audit_2026-12-23/00_MASTER_INDEX.md). The main sitewide plan is the **14 Dec 2026 audit**: [SEO & UI fix plan](Audit_Reports/04_Sitewide_Audit_2026-12-14/00_MASTER_INDEX.md).
+All audits are in **[`Audit_Reports/`](Audit_Reports/00_AUDIT_INDEX.md)** — see [`00_AUDIT_INDEX.md`](Audit_Reports/00_AUDIT_INDEX.md). **Developer start point:** [`Developer_Handoff_2026-12-30/`](Developer_Handoff_2026-12-30/README.md) — all open SEO/GEO/UI tasks in one place ([to-do checklist](Developer_Handoff_2026-12-30/DEVELOPER_TODO.md)). Latest audits: [30 Dec GEO strategy](Audit_Reports/07_GEO_Strategy_and_API_Reporting_2026-12-30/00_INDEX.md) and [29 Dec Search Console errors](Audit_Reports/06_GSC_Errors_and_Tracking_2026-12-29/00_MASTER_INDEX.md); earlier: [23 Dec indexing audit](Audit_Reports/05_Indexing_Audit_2026-12-23/00_MASTER_INDEX.md). The main sitewide plan is the **14 Dec 2026 audit**: [SEO & UI fix plan](Audit_Reports/04_Sitewide_Audit_2026-12-14/00_MASTER_INDEX.md).
 
 ### 25 Aug 2026 full SEO / AEO / GEO audit — start here
 
@@ -24,7 +24,8 @@ See that folder's [README](Audit_Reports/01_SEO_Audit_Review_2026-08-25/README.m
 | Folder / file | What it holds |
 | --- | --- |
 | [`SEO_MASTER_CHECKLIST_AND_TRACKER.md`](SEO_MASTER_CHECKLIST_AND_TRACKER.md) | Master SEO checklist and tracker — links to every key file |
-| [`Audit_Reports/`](Audit_Reports/00_AUDIT_INDEX.md) | All audit reports in date order: `01` 25 Aug 2026 full audit · `02` 29 Sep regression + competitor · `03` 30 Sep post-release · `04` 14 Dec sitewide audit (37 SEO & UI fixes) · `05` **23 Dec indexing audit (latest)** |
+| [`Audit_Reports/`](Audit_Reports/00_AUDIT_INDEX.md) | All audit reports in date order: `01` 25 Aug 2026 full audit · `02` 29 Sep regression + competitor · `03` 30 Sep post-release · `04` 14 Dec sitewide audit (37 SEO & UI fixes) · `05` 23 Dec indexing audit · `06` 29 Dec Search Console errors + daily check · `07` **30 Dec GEO strategy + API reporting (latest)** |
+| [`Developer_Handoff_2026-12-30/`](Developer_Handoff_2026-12-30/README.md) | **What the developer must do now:** 18 tasks, week-by-week checklist, AI-assistant brief, `tasks.json`, `verify_fixes.sh` |
 | [`00_Master_Docs/`](00_Master_Docs/) | Sitewide audit playbook, developer share message, account setup guide, enterprise SEO documentation |
 | [`agents/`](agents/) | Working material by workstream: `00` issue reports, `01` account setup, `03` analytics & GTM, `04` technical SEO, `05` sitemap, `06` keywords, `07` on-page SEO (pages + blogs), `08` press releases, `09` off-page SEO, `10` paid marketing |
 | [`Report/`](Report/) | Client performance reports by month: `August/`, `September/`, `October/` |

@@ -1,5 +1,7 @@
 # Audit Reports — SearchSarkariNaukri
 
+> **Developer start point:** [`../Developer_Handoff_2026-12-30/`](../Developer_Handoff_2026-12-30/README.md) combines the open tasks from audits 04–07 into one prioritised list (18 tasks) with a to-do checklist and a verify script.
+
 All audit reports for https://www.searchsarkarinaukri.com/ in one place, oldest first. **The latest audit is 05 (23 Dec 2026, indexing).** Audit 04 (14 Dec 2026) is still the main sitewide fix plan.
 
 | # | Audit | Date | What it contains | Start here |
