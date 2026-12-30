@@ -17,4 +17,4 @@ Work through these in order. Each file has the issue, the affected URLs, why it 
 | 11 | TEAM-05 / 06 | Low | Manifest link, Marathi lang and mobile pop-ups | [11_TEAM-05.md](11_TEAM-05.md) |
 | 12 | GROWTH-01 | High | Homepage gets 97% of clicks: make inner pages earn traffic | [12_GROWTH-01.md](12_GROWTH-01.md) |
 
-After each fix is deployed: tick it in `../02_GSC_Fix_Tracker.csv` and check the next daily report in `../daily_reports/`.
+After each fix is deployed: tick it in `../02_GSC_Fix_Tracker.csv` and check the next daily report in `../../../agents/02_Reports_GSC_GA4/daily/`.

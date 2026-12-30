@@ -6,4 +6,4 @@ KEY="$HOME/.config/growthik/ssn-sa.json"
 python3 "$HOME/.claude/skills/growthik-seo-geo-audit/scripts/gsc_ga4_report.py" \
   --site "https://www.searchsarkarinaukri.com/" --ga4 546903874 --key "$KEY" \
   --brand "search sarkari,searchsarkari,sarkarinaukri.com,searchsarkarinaukari" \
-  --out "$DIR/api_reports" --days 28
+  --out "$DIR/../../agents/02_Reports_GSC_GA4/api" --days 28

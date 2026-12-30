@@ -20,4 +20,4 @@ Global method: `~/.claude/skills/growthik-seo-geo-audit/references/data-sources-
 ```bash
 bash run_api_report.sh
 ```
-Writes `api_reports/<date>_api_report.md` and CSVs (days, queries, pages, GA4 events). The daily 9 AM task runs it automatically once the key file exists.
+Writes `agents/02_Reports_GSC_GA4/api/<date>_api_report.md` and CSVs (days, queries, pages, GA4 events). The daily 9 AM task runs it automatically once the key file exists.

@@ -12,3 +12,4 @@ _Archive/Audit_2026-12-14_Backend_API_Security_Out_of_SEO_Scope/
 
 # Share zips are built locally, not stored in git
 *.zip
+__pycache__/

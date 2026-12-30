@@ -58,7 +58,7 @@ Amol's answer to "@Amol Kadam please review … code level". Only SEO and UI ite
 
 ## 4. Roadmap PDF: what blocks it
 
-The roadmap's first step is a "GSC forensic review" (queries, pages, dates for 1–25 Dec, the 18 Dec spike). It needs Search Console **Queries + Pages + Dates** data. Today that data is only available by manual export, because no Search Console connection exists. See [01_MCP_Connector_Status.csv](01_MCP_Connector_Status.csv) (also [02_GSC_Fix_Tracker.csv](02_GSC_Fix_Tracker.csv), [03_Daily_Report_Log.csv](03_Daily_Report_Log.csv)) and section 5.
+The roadmap's first step is a "GSC forensic review" (queries, pages, dates for 1–25 Dec, the 18 Dec spike). It needs Search Console **Queries + Pages + Dates** data. Today that data is only available by manual export, because no Search Console connection exists. See [01_MCP_Connector_Status.csv](01_MCP_Connector_Status.csv) (also [02_GSC_Fix_Tracker.csv](02_GSC_Fix_Tracker.csv), [03_Daily_Report_Log.csv](../../agents/02_Reports_GSC_GA4/DAILY_REPORT_LOG.csv)) and section 5.
 
 ## 5. Tracking connections (MCP)
 
@@ -72,10 +72,10 @@ The roadmap's first step is a "GSC forensic review" (queries, pages, dates for 1
 | Vercel | Connected | Not the SSN host (SSN runs on its own server) |
 | VN | **Failed** (connection refused) | Local server not running. Not needed for SEO |
 
-Full list with purposes: [01_MCP_Connector_Status.csv](01_MCP_Connector_Status.csv) (also [02_GSC_Fix_Tracker.csv](02_GSC_Fix_Tracker.csv), [03_Daily_Report_Log.csv](03_Daily_Report_Log.csv)).
+Full list with purposes: [01_MCP_Connector_Status.csv](01_MCP_Connector_Status.csv) (also [02_GSC_Fix_Tracker.csv](02_GSC_Fix_Tracker.csv), [03_Daily_Report_Log.csv](../../agents/02_Reports_GSC_GA4/DAILY_REPORT_LOG.csv)).
 
 ## 6. Daily live check (set up 29 Dec 2026)
 
-[`daily_check.py`](daily_check.py) runs every day at 9 AM as the scheduled task `ssn-daily-seo-check`. It checks every sitemap URL as Googlebot plus a watchlist of known GSC issues (GSC-01, GSC-02). It writes `daily_reports/<date>.md` and adds a row to [03_Daily_Report_Log.csv](03_Daily_Report_Log.csv). It is read-only. Manual run: `python3 daily_check.py` (or `--sample 15` for a quick test).
+[`daily_check.py`](daily_check.py) runs every day at 9 AM as the scheduled task `ssn-daily-seo-check`. It checks every sitemap URL as Googlebot plus a watchlist of known GSC issues (GSC-01, GSC-02). It writes `agents/02_Reports_GSC_GA4/daily/<date>.md` and adds a row to [03_Daily_Report_Log.csv](../../agents/02_Reports_GSC_GA4/DAILY_REPORT_LOG.csv). It is read-only. Manual run: `python3 daily_check.py` (or `--sample 15` for a quick test).
 
 First test (29 Dec, 15 URLs per sitemap): both watchlist bugs are still live. The 6 newest jobs (IDs 11043–11048) have **no JobPosting schema** and 5 of them have repeated-word slugs, so new posts are still being published without schema (add to GSC-04 / GSC-05).

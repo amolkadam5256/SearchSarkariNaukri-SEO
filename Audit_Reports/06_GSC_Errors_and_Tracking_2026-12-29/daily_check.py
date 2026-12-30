@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Daily live-site SEO check for searchsarkarinaukri.com. Read-only; standard library only.
 
-  python3 daily_check.py            check every sitemap URL + watchlist, write daily_reports/YYYY-MM-DD.md
+  python3 daily_check.py            check every sitemap URL + watchlist, write agents/02_Reports_GSC_GA4/daily/YYYY-MM-DD.md
   python3 daily_check.py --sample 50   check only 50 URLs per sitemap (quick test)
 
-Writes:  daily_reports/<date>.md   and appends one row to 03_Daily_Report_Log.csv
+Writes:  agents/02_Reports_GSC_GA4/daily/<date>.md and appends one row to agents/02_Reports_GSC_GA4/DAILY_REPORT_LOG.csv
 It does not change the website. Search Console / GA4 columns stay blank until those are connected.
 """
 import csv, datetime, os, re, sys, urllib.error, urllib.request
@@ -13,6 +13,8 @@ from concurrent.futures import ThreadPoolExecutor
 B = "https://www.searchsarkarinaukri.com"
 UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Reports are filed in agents/02_Reports_GSC_GA4 (project rule: agents/README.md)
+REPORTS = os.path.join(HERE, "..", "..", "agents", "02_Reports_GSC_GA4")
 
 # URL -> what it should do. Update when a fix ships.
 WATCH = {
@@ -114,16 +116,16 @@ def main():
     lines += ["", f"## Duplicate titles ({len(dups)})", ""] + [f"- {t}: {', '.join(us[:4])}" for t, us in list(dups.items())[:30]]
     lines += ["", f"## Generic / repeated job slugs ({len(generic)})", ""] + [f"- {u}" for u in generic[:30]]
     lines += ["", f"## Thin job pages under 250 words ({len(thin)})", ""] + [f"- {u}" for u in thin[:30]]
-    os.makedirs(os.path.join(HERE, "daily_reports"), exist_ok=True)
-    rp = os.path.join(HERE, "daily_reports", f"{today}{'-sample' if sample else ''}.md")
+    os.makedirs(os.path.join(REPORTS, "daily"), exist_ok=True)
+    rp = os.path.join(REPORTS, "daily", f"{today}{'-sample' if sample else ''}.md")
     open(rp, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
     if not sample:
-        log = os.path.join(HERE, "03_Daily_Report_Log.csv")
+        log = os.path.join(REPORTS, "DAILY_REPORT_LOG.csv")
         with open(log, "a", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerow([today, "", "", "", "", "", "", "", "", "", f"{ok_count}/{len(facts)}",
                                      f"{len(problems)} sitemap problems; {watch_fail} watchlist fails",
-                                     f"dup titles {len(dups)}; generic slugs {len(generic)}; thin jobs {len(thin)}; report daily_reports/{today}.md"])
+                                     f"dup titles {len(dups)}; generic slugs {len(generic)}; thin jobs {len(thin)}; report agents/02_Reports_GSC_GA4/daily/{today}.md"])
     print(f"report: {rp}\nsitemap URLs {len(facts)}, ok {ok_count}, problems {len(problems)}, watchlist fails {watch_fail}, "
           f"dup titles {len(dups)}, generic slugs {len(generic)}, thin {len(thin)}")
 

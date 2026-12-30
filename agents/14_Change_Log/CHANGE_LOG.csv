@@ -1,0 +1,3 @@
+date,task_id,area,url_or_template,change,done_by,verified_how,result
+2026-12-30,IDX-01,Robots,/robots.txt,"Allow all except /admin/ and /api/ (Allow /api/v1/og/); single Sitemap line",Developer,curl /robots.txt matched corrected file,PASS
+2026-12-30,IDX-12,Sitemap,/sitemap-jobs.xml,lastmod present on every job URL (820 of 820),Developer,curl count of <lastmod>,PASS
