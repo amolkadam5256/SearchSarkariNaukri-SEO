@@ -9,6 +9,7 @@ All audit reports for https://www.searchsarkarinaukri.com/ in one place, oldest 
 | 03 | [Post-release audit](03_Post_Release_Audit_2026-09-30/) | 30 Sep 2026 | Live verification of the 30 Sep release, remaining backlog, developer pending-work instructions | [00_LIVE_RELEASE_VERIFICATION_AUDIT.md](03_Post_Release_Audit_2026-09-30/00_LIVE_RELEASE_VERIFICATION_AUDIT.md) |
 | 04 | [Complete sitewide audit — SEO & UI fix plan](04_Sitewide_Audit_2026-12-14/) | 14 Dec 2026 | 37 SEO & UI findings, one step-by-step fix file each (3 Critical, 12 High, 15 Medium, 7 Low), fix tracker, team share message | [00_MASTER_INDEX.md](04_Sitewide_Audit_2026-12-14/00_MASTER_INDEX.md) |
 | 05 | [Indexing audit — Search Console errors](05_Indexing_Audit_2026-12-23/) | 23 Dec 2026 | 12 indexing findings, corrected robots.txt, developer steps, SEO/AEO/GEO rules, test script, URL evidence | [00_MASTER_INDEX.md](05_Indexing_Audit_2026-12-23/00_MASTER_INDEX.md) |
+| 06 | [GSC page errors, team audit review, tracking setup](06_GSC_Errors_and_Tracking_2026-12-29/) | 29 Dec 2026 | Live check of GSC error URLs (2 new bugs), review of team "PARTIALLY READY" audit, MCP connector status sheet | [00_MASTER_INDEX.md](06_GSC_Errors_and_Tracking_2026-12-29/00_MASTER_INDEX.md) |
 
 ## Kept outside this folder (on purpose)
 

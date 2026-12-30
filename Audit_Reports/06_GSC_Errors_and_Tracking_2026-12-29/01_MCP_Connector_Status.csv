@@ -1,0 +1,23 @@
+﻿Connector / MCP,Status (checked 30 Dec 2026),Used for SSN,Needed for,How to connect / fix,Who
+Google Search Console,Not connected,Yes - core,"Clicks, queries, pages, indexing errors, daily report","No official Google connector. Three registry connectors cover GSC + GA4 (Connect cards shown in Claude): Adspirer Marketing Analytics (read-only), Windsor.ai, Supermetrics - all third-party, may be paid. Vet, then sign in with Google yourself (read-only scope). Free option: GSC > Settings > Bulk data export to BigQuery",Amol (sign-in)
+Google Analytics 4,Not connected,Yes - core,"Sessions, landing pages, conversions, Apply clicks","No official Google connector. Three registry connectors cover GSC + GA4 (Connect cards shown in Claude): Adspirer Marketing Analytics (read-only), Windsor.ai, Supermetrics - all third-party, may be paid. Vet, then sign in with Google yourself (read-only scope). Free option: GSC > Settings > Bulk data export to BigQuery",Amol (sign-in)
+Google Tag Manager,Not connected,Optional,"Check tags fire (apply_click, notification_download)",No connector found. Use GTM Preview manually,Developer
+Bing Webmaster Tools,Not connected,Optional,Bing indexing errors,No connector found. Export CSV from Bing,Amol
+PageSpeed / CrUX (Core Web Vitals),Not connected,Optional,"Mobile speed (LCP, INP, CLS)",No connector needed: free PageSpeed API can run inside the daily check,Claude
+Google Sheets,Connected,Yes,Live tracker / daily report sheet,-,-
+Google Drive,Connected,Yes,"Store reports, read client exports",-,-
+Google Docs,Connected,Yes,Client-ready reports,-,-
+Google Slides,Connected,Yes,Monthly report decks,-,-
+Gmail (2 accounts),Connected,Yes,Send daily/weekly report (only after you approve),-,-
+Google Calendar,Connected,Optional,Review reminders,-,-
+Firecrawl,Connected,Yes,"Live crawl: status codes, titles, canonicals, schema",-,-
+Scheduled tasks,Connected - ssn-daily-seo-check runs daily 9 AM,Yes,Run a daily check automatically,Running since 29 Dec (last run 30 Dec 09:02),Amol (approve)
+Claude Browser / Chrome,Connected,Yes,Open GSC/GA4 in your signed-in browser to read reports,Works only while you are signed in; slower than a connector,-
+Facebook MCP (Meta Ads),Connected,Not for SEO,Meta ad campaigns,-,-
+Canva,Connected,Not for SEO,Social creatives,-,-
+ElevenLabs / HyperFrames,Connected,Not for SEO,Reel voice and video,-,-
+Vercel,Connected,No,SSN is not hosted on Vercel,-,-
+Indeed,Connected,No,Job-board data (competitor research only),-,-
+Perplexity Computer,Connected,No,-,-,-
+VN (local MCP),Failed - connection refused,No,-,Local server is not running. Start it or remove it from ~/.claude.json,Amol
+Claude Docs / Artifacts,Connected,Optional,Shareable live report page for the client,-,-
