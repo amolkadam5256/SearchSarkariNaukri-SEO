@@ -1,0 +1,356 @@
+{
+ "site": "https://www.searchsarkarinaukri.com",
+ "generated": "2026-12-30",
+ "scope": "SEO, GEO (AI search) and UI only. No server/infrastructure work.",
+ "tasks": [
+  {
+   "id": "SSN-01",
+   "priority": "P0 Critical",
+   "area": "Schema",
+   "title": "Add JobPosting JSON-LD to every active job page",
+   "evidence": "200 of 814 job URLs in sitemap-jobs.xml have no JobPosting (live check 30 Dec 2026). Affected: jobs published around 24–29 Dec (IDs about 11024–11116), e.g. /jobs/nalco-nalco-2026--11115 and --11116 output only Organization, WebSite, BreadcrumbList. Older jobs AND the newest jobs (IDs 11146–11148, checked 30 Dec afternoon) do have JobPosting, so the code may already be fixed and the affected range was never re-rendered.",
+   "why": "No Google for Jobs listing and no job rich result. AI search engines get fewer structured facts (dates, posts, location) to quote.",
+   "steps": [
+    "Find where job-page JSON-LD is generated (React component using react-helmet-async AND the Express prerender output). Compare an old job ID that has it with ID 11115.",
+    "Most likely an optional field is empty on new records and the code skips the whole block. Change it: always output JobPosting when title + organisation + last date exist; omit only the optional fields that are empty.",
+    "Required fields: title, description, datePosted, validThrough, hiringOrganization.name, jobLocation (or applicantLocationRequirements + jobLocationType), employmentType. Recommended: totalJobOpenings, hiringOrganization.sameAs (official website), url, inLanguage.",
+    "Use only real values from the job record. Never invent numbers, dates or locations.",
+    "Closed jobs: do not output JobPosting (or output validThrough in the past) and remove them from the sitemap (see SSN-11).",
+    "Re-render / re-prerender every job from ID 11000 to the newest, then confirm with the test below."
+   ],
+   "code": "{\"@context\":\"https://schema.org\",\"@type\":\"JobPosting\",\n \"title\":\"<post name> Recruitment <year>\",\n \"description\":\"<visible job summary as HTML>\",\n \"datePosted\":\"<YYYY-MM-DD>\",\"validThrough\":\"<YYYY-MM-DD>T23:59:59+05:30\",\n \"employmentType\":\"FULL_TIME\",\"totalJobOpenings\":<number if known>,\n \"hiringOrganization\":{\"@type\":\"Organization\",\"name\":\"<recruiting organisation>\",\"sameAs\":\"<official website>\"},\n \"jobLocation\":{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"<city if known>\",\"addressRegion\":\"<state>\",\"addressCountry\":\"IN\"}},\n \"directApply\":false,\"inLanguage\":\"<mr-IN or en-IN>\",\n \"url\":\"https://www.searchsarkarinaukri.com/jobs/<slug>--<id>\"}",
+   "acceptance_tests": [
+    "curl -s -A Googlebot https://www.searchsarkarinaukri.com/jobs/nalco-nalco-2026--11115 | grep -c '\"JobPosting\"'  → 1 or more",
+    "Google Rich Results Test on 5 new jobs → \"Job posting\" detected, no errors",
+    "verify_fixes.sh section SSN-01 → PASS"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-02",
+   "priority": "P1 High",
+   "area": "Redirects",
+   "title": "Never reuse a job ID; old job URLs must not redirect to a different job",
+   "evidence": "/jobs/bombay-high-court-bhc-2026-recruitment-drive-2-gardener-helper-vacancies-announced--4268 → 301 → /jobs/dfccil-dfccil-2026--4268 (a different organisation and job). Rechecked 30 Dec.",
+   "why": "Google and users see a Bombay High Court page turn into a DFCCIL page (soft-404, wrong content, lost trust).",
+   "steps": [
+    "Find why record 4268 changed organisation: an ID was reused, or an import overwrote an existing record. Stop that: an import must insert a new ID for a new notification.",
+    "The slug-correction redirect (old slug → current slug for the same ID) must redirect ONLY when the old slug's organisation matches the current record. Otherwise return 410 Gone.",
+    "When a job is deleted: return 410 for its URLs, or 301 to the matching department hub. Never 301 to another job or to the homepage.",
+    "One-off clean-up: for every /jobs/*--<id> URL that redirects, compare the organisation words in the old slug with the target title. Fix the mismatches (410 or restore the record)."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://www.searchsarkarinaukri.com/jobs/bombay-high-court-bhc-2026-recruitment-drive-2-gardener-helper-vacancies-announced--4268  → 410, or 301 to a Bombay High Court page"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-03",
+   "priority": "P1 High",
+   "area": "Indexing",
+   "title": "Make department hubs indexable (Police Bharti, MPSC, etc.) and add them to the sitemap",
+   "evidence": "/department/maharashtra-police and /department/mpsc return 200 with <meta name=\"robots\" content=\"noindex, follow\"> (30 Dec). The police page has an intro, FAQ, ItemList and 251 words. sitemap-departments.xml has only 8 URLs and no police URL.",
+   "why": "\"Maharashtra Police Bharti\" and \"MPSC recruitment\" are core searches. A noindex page can never rank or be cited by AI search.",
+   "steps": [
+    "Change the hub robots rule: output index,follow when the hub has 3 or more active jobs OR an intro text + FAQ.",
+    "Add every indexable hub to sitemap-departments.xml with a real lastmod.",
+    "On each hub add a table \"Latest official notifications\" with links to the official PDFs (mahapolice.gov.in, mpsc.gov.in). This is what wins \"notification PDF\" searches.",
+    "Link the hubs from the homepage (\"Popular departments\") and from every job of that department (breadcrumb + \"More jobs from <department>\").",
+    "After deploy, request indexing for each hub in Search Console."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "curl -s -A Googlebot https://www.searchsarkarinaukri.com/department/maharashtra-police | grep -o 'name=\"robots\" content=\"[^\"]*\"' → index",
+    "curl -s https://www.searchsarkarinaukri.com/sitemap-departments.xml | grep -c maharashtra-police → 1"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-04",
+   "priority": "P1 High",
+   "area": "Duplicates",
+   "title": "Merge duplicate job pages and block duplicates at publish time",
+   "evidence": "9 duplicate-title groups on 30 Dec, e.g. District Hospital Bhandara --11111 and --10828; NLC India --11029 and --10742; NTPC --10993 and --10841; SFIO --10839 and --9117; BSF SI --10586 and --8756; BSF --10574 and --9270; RRC Eastern Railway --10411/--10410 and --10376/--10368/--10358; /results/125 and /results/119. Search Console: 140 'Duplicate without user-selected canonical' + 148 'Google chose different canonical'.",
+   "why": "Duplicates split ranking signals and Google drops one of them anyway.",
+   "steps": [
+    "For each group keep the older URL. Move any better data into it, then 301 the newer duplicate to the older one (same job only).",
+    "Publish-time check: same organisation + same post name + same advertisement number (or same last date) → block and show the existing job to the editor.",
+    "Titles must be unique: organisation + post + number of posts + year."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "verify_fixes.sh section SSN-04 → each newer duplicate returns 301 to the older one"
+   ],
+   "depends_on": "SSN-02",
+   "status": "open"
+  },
+  {
+   "id": "SSN-05",
+   "priority": "P1 High",
+   "area": "Language",
+   "title": "Set html lang from the page language (Marathi = mr-IN); hreflang only if separate URLs exist",
+   "evidence": "/jobs/nalco-nalco-2026--11115 has <html lang=\"en-IN\"> but the title and H1 are Marathi (\"NALCO भरती २०२७ — ५१ रिक्त जागांकरिता अर्ज सुरु\"). No hreflang on any page. i18next defaults to Marathi.",
+   "why": "Search and AI engines use lang/hreflang to serve pages for Marathi searches (\"सरकारी नोकरी महाराष्ट्र\"), the site's main audience.",
+   "steps": [
+    "In the Express prerender AND the React app, set <html lang> to the language of the rendered text: mr-IN for Marathi, en-IN for English. Do not hard-code en-IN.",
+    "og:locale must match (mr_IN / en_IN). Add inLanguage to WebPage/JobPosting JSON-LD.",
+    "If Marathi and English versions have different URLs, add hreflang on both (mr-IN, en-IN, x-default), each pointing to the other and to itself. If the language switches on the same URL, do NOT add hreflang."
+   ],
+   "code": "<html lang=\"mr-IN\">\n<!-- only if separate language URLs exist: -->\n<link rel=\"alternate\" hreflang=\"mr-IN\" href=\"https://www.searchsarkarinaukri.com/jobs/<slug>\">\n<link rel=\"alternate\" hreflang=\"en-IN\" href=\"https://www.searchsarkarinaukri.com/en/jobs/<slug>\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://www.searchsarkarinaukri.com/jobs/<slug>\">",
+   "acceptance_tests": [
+    "curl -s -A Googlebot https://www.searchsarkarinaukri.com/jobs/nalco-nalco-2026--11115 | grep -o '<html[^>]*lang=\"[^\"]*\"' → lang=\"mr-IN\""
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-06",
+   "priority": "P1 High",
+   "area": "Content",
+   "title": "Create the missing pages for high-intent searches",
+   "evidence": "/exams/talathi → 404. /department/zilla-parishad → 404. No Marathi Maharashtra hub. No 'why this site' page for comparison searches. /12th-pass-government-jobs has no Maharashtra section. See 'Target searches' in README.",
+   "why": "A search engine or AI assistant can only show a page that exists, is indexable and answers the question. Competitor sites have these pages.",
+   "steps": [
+    "/exams/talathi: Talathi Bharti hub. First 100 words answer: posts, eligibility, latest notification date, official link. Then dates table, syllabus summary, list of current Talathi jobs (ItemList), FAQ.",
+    "/department/zilla-parishad: ZP Bharti hub, same structure, plus district links to /districts/<name>.",
+    "Marathi Maharashtra hub (Marathi version of /jobs-in-maharashtra) with lang=mr-IN and title like \"महाराष्ट्र सरकारी नोकरी २०२७ — नवीन भरती\".",
+    "/why-searchsarkarinaukri (or extend /about): factual table of what the site offers (official PDF link on every job, Marathi, district filters, update time). No unproven claims (no \"#1\").",
+    "/12th-pass-government-jobs: add a Maharashtra section with an answer paragraph.",
+    "Each new page: one H1 containing the search words, self canonical, index,follow, sitemap entry, link from homepage/menu, BreadcrumbList."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "All new URLs return 200 + index and appear in a sitemap"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-07",
+   "priority": "P1 High",
+   "area": "Analytics",
+   "title": "Send conversion events to GA4 (apply, PDF download, WhatsApp join, alerts)",
+   "evidence": "GA4 (2–29 Dec): 4,807 sessions, 171 from AI assistants (ChatGPT etc.), 0 key events. Search Console is not linked to GA4.",
+   "why": "Without events nobody can measure which pages, searches or AI tools bring real applicants.",
+   "steps": [
+    "Push these events (gtag or GTM dataLayer): apply_click (official apply link clicked), notification_download (official PDF clicked), whatsapp_join, job_alert_signup.",
+    "Params on each: job_id, department, language (mr/en), page_type.",
+    "Site owner then marks the 4 events as Key events in GA4 Admin and links Search Console in GA4 Admin → Product links."
+   ],
+   "code": "window.dataLayer = window.dataLayer || [];\ndataLayer.push({event:'notification_download', job_id:'11115', department:'nalco', language:'mr', page_type:'job'});",
+   "acceptance_tests": [
+    "GA4 DebugView shows all 4 events when clicking on a job page"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-08",
+   "priority": "P1 High",
+   "area": "Homepage",
+   "title": "Win generic searches: 'sarkari naukri' and 'sarkari job'",
+   "evidence": "Search Console, 28 days: 6,130 clicks; homepage = 97.5% of clicks. Most clicks are brand searches (\"search sarkari naukri\" 1,698). Generic: \"sarkari naukri\" 16,051 impressions → 100 clicks (0.6% CTR); \"sarkari job\" 13,135 impressions → 136 clicks (1.0%).",
+   "why": "29,000 impressions already exist for generic searches. Better titles, answers and inner pages turn them into clicks.",
+   "steps": [
+    "Homepage title: lead with the generic term and the current year from the data (e.g. \"Sarkari Naukri 2027: Latest Government Jobs in Maharashtra & India\"). Meta description with today's job count and update time (from data, not hard-coded).",
+    "Give each top homepage query its own landing page (state hub, department hub, qualification hub) and link to it from the homepage with the query words as anchor text.",
+    "Above the fold on the homepage: a short visible answer (what's new today, number of open jobs, link to Maharashtra jobs)."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "Title/meta change visible in curl output; re-measure CTR in Search Console after 28 days"
+   ],
+   "depends_on": "SSN-10",
+   "status": "open"
+  },
+  {
+   "id": "SSN-09",
+   "priority": "P2 Medium",
+   "area": "URLs",
+   "title": "Fix generic and repeated-word job slugs",
+   "evidence": "224 job URLs, e.g. /jobs/nalco-nalco-2026--11115, /jobs/mha-mha-2026--11102, /jobs/government-job--11034, /jobs/icsil-bharti-2027-details-icsil-bharti-2027-details-2026--11047. Team audit: 570 records without an SEO slug.",
+   "why": "Repeated words look spammy; generic slugs say nothing about the job.",
+   "steps": [
+    "Slug = organisation short name + post + year, repeated words removed, Latin script, max 80 characters. Example: nalco-non-executive-bharti-2027--11115. Year comes from the notification, not a constant.",
+    "Block publishing when the slug would be 'job', 'government-job' or has a repeated phrase.",
+    "Existing jobs: generate the new slug, keep the same ID, 301 old slug → new slug (same ID and same organisation only, see SSN-02). Update sitemap + internal links so nothing links to a redirect."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "curl -s https://www.searchsarkarinaukri.com/sitemap-jobs.xml | grep -oE '/jobs/[^<]+' | grep -cE '/jobs/([a-z0-9]+)-\\1-|/jobs/(government-)?job--' → 0"
+   ],
+   "depends_on": "SSN-02",
+   "status": "open"
+  },
+  {
+   "id": "SSN-10",
+   "priority": "P2 Medium",
+   "area": "Content quality",
+   "title": "Publication gate: official source link + required fields + minimum useful content",
+   "evidence": "145 job pages under 250 words (e.g. NALCO --11115 = 187 words). Team audit: job pages without a visible official notification link; 35 jobs missing vacancy count, 127 missing location, 569 with null status. Search Console: 226 'Crawled – currently not indexed'.",
+   "why": "Thin pages are crawled but not indexed. A visible official source is the main trust signal for a government-jobs site.",
+   "steps": [
+    "A job cannot be published without: official notification URL (tested, returns 200), post names, number of posts, qualification, age limit, fee, start date, last date, how to apply.",
+    "Show 'Official notification (PDF)' and 'Official website' buttons above the fold.",
+    "Fixed content blocks per job: eligibility table, selection process, important-dates table, 3–5 FAQs. Target 250+ useful words, no filler.",
+    "Unknown values: show 'Not stated in notification', never blank. Status: derive active/closed from the last date; never null."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "Sample 20 new jobs: all have the official link and 250+ words"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-11",
+   "priority": "P2 Medium",
+   "area": "Indexing",
+   "title": "Closed jobs: remove from sitemap the same day; 410 after 90 days",
+   "evidence": "Search Console: 2,696 pages 'Excluded by noindex' (mostly closed jobs, e.g. /jobs/508-army-base-workshop-...--10693).",
+   "why": "Closed jobs in the sitemap waste crawl budget and inflate the noindex report.",
+   "steps": [
+    "Remove a job from sitemap-jobs.xml on the day it closes.",
+    "Closed job page: banner 'This recruitment is closed' + links to the department hub and to its result/admit-card page if one exists.",
+    "90 days after closing: return 410, unless it has result/admit-card follow-up content (then keep it indexed and updated)."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "No sitemap URL returns noindex (verify_fixes.sh SSN-11 samples it)"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-12",
+   "priority": "P2 Medium",
+   "area": "Content",
+   "title": "Replace hard-coded '2026' with the real year",
+   "evidence": "Homepage title/H1: \"Sarkari Naukri 2026 …\" while 2027 jobs are published. Job slugs say 2026 for 2027 jobs (e.g. NLC --10742 title says २०२७). The earlier \"#1\" claim is no longer in the prerendered homepage HTML (30 Dec); check the browser-rendered page and other templates too.",
+   "why": "Wrong year lowers clicks for '2027' searches.",
+   "steps": [
+    "Search the code for the literal 2026. Use the job's own year from its notification date; for site-wide labels use new Date().getFullYear() (or the year of the newest notification).",
+    "Never re-introduce unproven claims such as '#1'; use checkable facts, e.g. '<live count> live government jobs, updated daily' (count from the database)."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "curl -s -A Googlebot https://www.searchsarkarinaukri.com/ | grep -o '<title[^>]*>[^<]*' → shows the current/next year, not a stale one"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-13",
+   "priority": "P3 Low",
+   "area": "Schema",
+   "title": "Link the recruiting department entity properly",
+   "evidence": "The site Organization is correct (@id https://www.searchsarkarinaukri.com/#organization, reused on pages). On /department/maharashtra-police a second Organization 'Maharashtra Police' is output without @id or official sameAs.",
+   "why": "Engines connect facts through stable ids. The department should be clearly the subject of the page, not a loose second organisation.",
+   "steps": [
+    "Keep the site Organization @id exactly as it is (/#organization).",
+    "Give the department entity its own @id (e.g. https://www.searchsarkarinaukri.com/department/maharashtra-police#org), sameAs = official website (https://www.mahapolice.gov.in/), and link it from the page as WebPage.about / ItemList about.",
+    "On job pages use the same department @id inside hiringOrganization when the job belongs to that department."
+   ],
+   "code": "{\"@type\":\"GovernmentOrganization\",\"@id\":\"https://www.searchsarkarinaukri.com/department/maharashtra-police#org\",\"name\":\"Maharashtra Police\",\"sameAs\":\"https://www.mahapolice.gov.in/\"}",
+   "acceptance_tests": [
+    "validator.schema.org on the hub: department entity has @id and sameAs"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-14",
+   "priority": "P2 Medium",
+   "area": "Duplicates",
+   "title": "/index.html duplicates the homepage; blog page 2 shows page 1",
+   "evidence": "/index.html returns 200 (a second homepage). /blogs?page=2 shows the same posts as page 1 and canonicals to /blogs.",
+   "why": "Duplicate URLs and broken pagination hide older articles from search.",
+   "steps": [
+    "/index.html → 301 to / (nginx).",
+    "Blog pagination: ?page=2 must render page-2 posts, with a self canonical (…/blogs?page=2) and crawlable <a href> links to next/previous pages."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "curl -s -o /dev/null -w '%{http_code}' https://www.searchsarkarinaukri.com/index.html → 301",
+    "curl -s https://www.searchsarkarinaukri.com/blogs?page=2 | grep canonical → ?page=2"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-15",
+   "priority": "P3 Low",
+   "area": "Redirects",
+   "title": "Fix internal links to redirects and redirect errors",
+   "evidence": "Search Console: 45 'Page with redirect', 2 'Redirect error'.",
+   "why": "Each extra hop wastes crawl; redirect errors block the page.",
+   "steps": [
+    "Export both lists from Search Console (site owner).",
+    "Point menus, related-job links and blog links directly to the final URL.",
+    "Make every redirect a single hop (http→https→www→final slug in one 301)."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "curl -sIL <old URL> shows exactly one 301"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-16",
+   "priority": "P3 Low",
+   "area": "Schema",
+   "title": "Remove the old SearchAction (sitelinks search box) markup",
+   "evidence": "Homepage WebSite JSON-LD still has potentialAction SearchAction (urlTemplate /jobs?search=…).",
+   "why": "Google retired the sitelinks search box; the markup is dead weight.",
+   "steps": [
+    "Remove potentialAction from the WebSite JSON-LD. Keep the on-site search itself."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "curl -s https://www.searchsarkarinaukri.com/ | grep -c SearchAction → 0"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-17",
+   "priority": "P3 Low",
+   "area": "UI / mobile",
+   "title": "Manifest link and mobile pop-up order",
+   "evidence": "No <link rel=\"manifest\"> on any page. Cookie bar and community/WhatsApp prompt appear together on mobile.",
+   "why": "Overlapping pop-ups hurt layout stability (CLS/INP) and can cover the H1 or the Apply button.",
+   "steps": [
+    "Add <link rel=\"manifest\" href=\"/manifest.webmanifest\"> in index.html.",
+    "Show the cookie bar first; show the WhatsApp/community prompt only after consent + 20 seconds or 50% scroll; never over the H1 or Apply button."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "PageSpeed Insights mobile CLS < 0.1 on home and a job page"
+   ],
+   "depends_on": "",
+   "status": "open"
+  },
+  {
+   "id": "SSN-18",
+   "priority": "P3 Low",
+   "area": "AI discovery",
+   "title": "Add the Maharashtra hubs to /llms.txt",
+   "evidence": "/llms.txt exists (36 lines: core pages + UPSC/MPSC/SSC/banking/railway guides) but no Maharashtra, Police, Talathi, ZP or district hubs.",
+   "why": "Optional file some AI tools read to find key pages.",
+   "steps": [
+    "Add a section '## Maharashtra recruitment hubs' linking /jobs-in-maharashtra, /department/maharashtra-police, /department/mpsc, /exams/talathi, /department/zilla-parishad, /districts, /eligibility-checker. Update when hubs are added."
+   ],
+   "code": "",
+   "acceptance_tests": [
+    "curl -s https://www.searchsarkarinaukri.com/llms.txt | grep -ci maharashtra → 3 or more"
+   ],
+   "depends_on": "SSN-06",
+   "status": "open"
+  }
+ ]
+}
