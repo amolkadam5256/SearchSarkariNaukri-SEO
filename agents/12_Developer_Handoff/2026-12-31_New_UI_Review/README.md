@@ -1,6 +1,6 @@
 # New UI review (staging) — 31 Dec 2026
 
-**Send to the developer:** [`SSN_New_UI_Review_2026-12-31.pdf`](SSN_New_UI_Review_2026-12-31.pdf) (14 pages, with screenshots).
+**Send to the developer:** [`SSN_New_UI_Review_2026-12-31.pdf`](SSN_New_UI_Review_2026-12-31.pdf) (21 pages: screenshots, a before/after example for every issue, improvement ideas with phone mockups, and an order of work).
 
 Staging: `https://lyfprojects.com/ss-new-ui/`. Compared with the live site after the 30 Dec release.
 

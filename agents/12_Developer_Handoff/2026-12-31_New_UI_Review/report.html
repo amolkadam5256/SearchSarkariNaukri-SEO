@@ -33,6 +33,24 @@ figcaption{font-size:8pt;color:#5b6472;margin-top:2px}
 .lbl{font-weight:700;color:#003366}
 ul{margin:3px 0 6px 18px;padding:0} li{margin:1px 0}
 .foot{font-size:8pt;color:#8a93a1}
+.ex{background:#f6f9ff;border:1px solid #cfdcf2;border-left:5px solid #2f6fd6;border-radius:6px;padding:8px 10px;margin:8px 0;break-inside:avoid}
+.ex h4{margin:0 0 4px;font-size:10pt;color:#1f4f9e}
+.ba{display:flex;gap:8px;margin:4px 0}.ba>div{flex:1;border-radius:5px;padding:6px 8px;font-size:9pt}
+.bad{background:#fff1f0;border:1px solid #f3c2bb}.good{background:#effaf2;border:1px solid #bfe5cb}
+.ba b.t{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.bad b.t{color:#b42318}.good b.t{color:#1a7f37}
+.phones{display:flex;gap:16px;justify-content:center;margin:8px 0;break-inside:avoid}
+.phone{width:205px;height:400px;border:6px solid #1d2330;border-radius:22px;padding:6px;background:#fff;font-size:7.3pt;line-height:1.3;position:relative;overflow:hidden}
+.pcap{text-align:center;font-size:8pt;color:#5b6472;margin-top:4px}
+.ph-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3e8ef;padding-bottom:4px;margin-bottom:5px;font-weight:700;color:#003366}
+.blk{border:1px solid #dfe5ee;border-radius:6px;padding:4px 5px;margin:4px 0;background:#fafbfd}
+.blk.hi{border-color:#2f6fd6;background:#eef4ff}
+.btn{display:inline-block;background:#1a7f37;color:#fff;border-radius:5px;padding:1px 6px;font-weight:700;font-size:inherit}
+.btn.o{background:#fff;color:#003366;border:1px solid #003366}
+.chip{display:inline-block;border:1px solid #cfd6e0;border-radius:9px;padding:0 5px;margin:1px;font-size:6.8pt}
+.stk{position:absolute;left:6px;right:6px;bottom:6px;background:#003366;color:#fff;border-radius:6px;padding:4px 6px;display:flex;justify-content:space-between;align-items:center}
+.tip{border:1px solid #dfe5ee;border-radius:8px;padding:8px 10px;margin:0 0 9px;break-inside:avoid}
+.tip h3{margin-bottom:3px}
 </style></head><body>
 
 <!-- COVER -->
@@ -62,7 +80,7 @@ ul{margin:3px 0 6px 18px;padding:0} li{margin:1px 0}
 <tr><td>SSN-32</td><td>Missing icon file and 403 API calls on staging</td><td>Tech</td><td><span class="badge L">Low</span></td></tr>
 </table>
 </div>
-<p class="foot">IDs continue the SSN task list (SSN-01 to SSN-18 = the 30 Dec fix pack). Every issue below has: where, screenshot, cause, fix and a "Done when" test.</p>
+<p class="foot">IDs continue the SSN task list (SSN-01 to SSN-18 = the 30 Dec fix pack). Every issue below has: where, screenshot, cause, fix, a worked example and a "Done when" test. The last pages add improvement ideas with phone mockups and an order of work.</p>
 </section>
 
 <!-- WHAT WORKS -->
@@ -102,6 +120,12 @@ ul{margin:3px 0 6px 18px;padding:0} li{margin:1px 0}
 <figure style="flex:1"><img src="screenshots/home_desktop_00.jpg"><figcaption>Home hero: "#१ करियर प्लॅटफॉर्म" badge is back (removed in SSN-12).</figcaption></figure>
 </div>
 <p><span class="lbl">Fix.</span> Rebase or merge the new-UI branch onto the current production branch (the 30 Dec release) and keep the release's server, data and SEO code. Do not re-apply the new UI over the old SEO components; port the new design into the current components (<code>&lt;SEO&gt;</code>, hub pages, Talathi page, lang logic, schema builders, llms.txt).</p>
+<div class="ex"><h4>💡 Example: a safe way to merge the new UI with the 30 Dec release</h4><pre>git fetch origin
+git checkout new-ui
+git rebase origin/main            # main = the 30 Dec release
+# on conflicts in SEO files keep main's logic, re-apply only the new styling:
+#   SEO component, department hubs, Talathi page, schema builders, prerender, public/llms.txt
+npm run build &amp;&amp; bash verify_staging.sh   # must print 22 PASS, 1 FAIL</pre><div class="ba"><div class="bad"><b class="t">Now</b>Hero badge: <b>"महाराष्ट्राचे #१ करियर प्लॅटफॉर्म"</b><br>Talathi card: 1,539 posts · applications until 10 Aug 2026 · prelim 3 Jan 2027</div><div class="good"><b class="t">Suggested</b>Hero badge: <b>"✔ अधिकृत जाहिरातींवर आधारित माहिती"</b> (a claim we can prove)<br>Talathi card: <b>1,840 posts</b> · applications closed 29 Nov 2026 · prelim <b>24 Jan 2027</b> · source: MPSC advt. 017/2026</div></div></div>
 <p><span class="lbl">Done when.</span> <code>verify_fixes.sh</code> run against staging gives the same result as live, <b>22 PASS, 1 FAIL (SSN-09)</b>:</p>
 <pre>sed 's#https://www.searchsarkarinaukri.com#https://lyfprojects.com/ss-new-ui#' verify_fixes.sh &gt; verify_staging.sh
 bash verify_staging.sh      # expect: Total: 22 PASS, 1 FAIL</pre>
@@ -121,6 +145,14 @@ bash verify_staging.sh      # expect: Total: 22 PASS, 1 FAIL</pre>
 <pre>// browser console, on every route
 ['meta[name=description]','meta[property="og:url"]','meta[name=robots]','link[rel=canonical]']
   .map(s =&gt; s + ' = ' + document.querySelectorAll(s).length)   // each must be 1</pre>
+<div class="ex"><h4>💡 Example: one set of head tags</h4><div class="ba"><div class="bad"><b class="t">Now</b>index.html: <code>&lt;meta name="description" content="Sarkari Naukri 2026: latest…"&gt;</code>, <code>og:url = https://www.searchsarkarinaukri.com/</code><br>+ a second set from Helmet on every page</div><div class="good"><b class="t">Suggested</b>index.html keeps only site-wide tags (<code>og:site_name</code>, icons, manifest). Description, og:*, twitter:* come only from the per-route SEO component.</div></div><pre>// SEO component: one source for every route
+&lt;Helmet&gt;
+  &lt;title&gt;{title}&lt;/title&gt;
+  &lt;meta name="description" content={description} /&gt;
+  &lt;link rel="canonical" href={canonical} /&gt;
+  &lt;meta name="robots" content={robots ?? "index, follow, max-snippet:-1, max-image-preview:large"} /&gt;
+  &lt;meta property="og:url" content={canonical} /&gt;   {/* og:url always = canonical */}
+&lt;/Helmet&gt;</pre></div>
 <p><span class="lbl">Done when.</span> Each of the 4 selectors returns 1 on home, /jobs, a job page, /exams, /department/mpsc and /blogs; og:url equals the canonical.</p>
 </div>
 
@@ -135,6 +167,7 @@ bash verify_staging.sh      # expect: Total: 22 PASS, 1 FAIL</pre>
 <pre>curl -s -A Googlebot -o /dev/null -w "%{http_code}\n" https://www.searchsarkarinaukri.com/this-page-does-not-exist   # 404
 curl -s -A Googlebot https://www.searchsarkarinaukri.com/jobs/…--11201 | grep -c '"JobPosting"'                    # ≥ 1
 curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag                                                  # nothing</pre>
+<div class="ex"><h4>💡 Example: what Googlebot should receive</h4><div class="ba"><div class="bad"><b class="t">Now</b><code>curl -A Googlebot …/jobs/…--11201</code> → 18 KB shell, title <i>"Sarkari Naukri 2026 — Latest Government Jobs in India"</i>, no JobPosting. Made-up URL → 200.</div><div class="good"><b class="t">Suggested</b>Title <i>"RRB Group D Level 1 Recruitment 2027 – 35,600 Posts | SSN"</i>, H1, key facts as text, JobPosting JSON-LD, self canonical, status 200. Made-up URL → <b>404</b>.</div></div></div>
 <p><span class="lbl">Done when.</span> The three commands above give 404, ≥1 and no output after the new UI is live.</p>
 </div>
 
@@ -153,6 +186,15 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <li>Below 420 px, show the bar as two buttons only (WhatsApp, Telegram) with no description text, and give it a close button that is remembered.</li>
 <li>Remove the 390×293 px overlay or give it <code>display:none</code> when not in use; it blocks nothing now (pointer-events: none) but adds a paint layer.</li>
 </ul>
+<div class="ex"><h4>💡 Example: CSS for the bottom of the phone screen</h4><pre>@media (max-width: 767px) {
+  :root { --bar-h: 56px; }
+  .community-bar { height: var(--bar-h); padding-bottom: env(safe-area-inset-bottom); }
+  .community-bar .desc { display: none; }              /* keep only the 2 buttons + close */
+  .chat-fab { bottom: calc(var(--bar-h) + 12px + env(safe-area-inset-bottom)); }
+  .battle-fab { display: none; }                         /* Battle stays in the menu */
+  body { padding-bottom: calc(var(--bar-h) + 8px); }     /* content never hidden */
+}
+.job-page .community-bar { display: none; }              /* job pages show the Apply bar (SSN-26) */</pre><div class="ba"><div class="bad"><b class="t">Now</b>4 layers at the bottom: 94 px bar + Battle button + chat button + overlay; text "Join co… Fr…" hidden</div><div class="good"><b class="t">Suggested</b>One 56 px bar: <span class="btn">WhatsApp</span> <span class="btn o">Telegram</span> ✕ · chat button above it · Battle in the menu</div></div></div>
 <p><span class="lbl">Done when.</span> At 360, 390 and 414 px no two fixed elements overlap (check the element boxes in DevTools), and all bar text is readable.</p>
 </div>
 
@@ -166,6 +208,13 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 </div>
 <p><span class="lbl">Why.</span> Google demotes pages where an interstitial hides the main content on phones. The 30 Dec release (SSN-17) agreed: one prompt at a time, never over the heading or an Apply link.</p>
 <p><span class="lbl">Fix.</span> Translate the cookie bar to the page language and cap it at 25% of the screen height (smaller text, buttons in one row). Show the job-alert prompt only after the cookie choice, after 20 s or 50% scroll, once per session (<code>sessionStorage</code>), as a small bottom sheet (max 30% height) — never as a centred modal. Fix the wording: "3 New Latest Jobs Added!" → "3 new jobs added" / "३ नवीन नोकऱ्या".</p>
+<div class="ex"><h4>💡 Example: one prompt at a time</h4><pre>const canShowJobAlert = () =&gt;
+  consentChoiceMade() &amp;&amp;                          // cookie bar answered first
+  !sessionStorage.getItem("ssn_alert_seen") &amp;&amp;
+  (timeOnPage() &gt; 20000 || scrollDepth() &gt; 0.5) &amp;&amp;
+  !document.querySelector("[data-prompt-open]");     // nothing else open
+// render as a bottom sheet with max-height: 30vh; on close:
+sessionStorage.setItem("ssn_alert_seen", "1");</pre><div class="ba"><div class="bad"><b class="t">Now</b>Centred modal over 60% of the screen: <i>"3 New Latest Jobs Added! … Enable alerts to never miss a job!"</i>, still open 7 screens later</div><div class="good"><b class="t">Suggested</b>Small bottom sheet (≤30%), once per visit: <b>"🔔 आज ३ नवीन नोकऱ्या — सूचना मिळवायच्या?"</b> <span class="btn">हो</span> <span class="btn o">नंतर</span></div></div></div>
 <p><span class="lbl">Done when.</span> On a phone, at no point does any prompt cover more than 30% of the screen, and only one prompt is visible at a time.</p>
 </div>
 
@@ -178,6 +227,7 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <figure><img src="screenshots/home_desktop_07.jpg"><figcaption>Desktop: the main job list appears only here (screen 8).</figcaption></figure>
 </div>
 <p><span class="lbl">Fix.</span> Order: hero + search → <b>latest 10 jobs</b> (+ "all jobs" link) → closing soon → exam countdown → official sites → the rest. Put the advert after the first job block and label it "जाहिरात". Limit the home page to about 8 sections; move Battle, library and share blocks lower or to their own pages.</p>
+<div class="ex"><h4>💡 Example: suggested home page order</h4><table><tr><th>#</th><th>Section</th><th>Why here</th></tr><tr><td>1</td><td>Hero: H1 + search + category chips (सर्व 848 · केंद्र 105 · रेल्वे 126 …)</td><td>main task: find a job</td></tr><tr><td>2</td><td><b>Latest 10 jobs</b> + "सर्व नोकऱ्या पहा"</td><td>what most visitors came for</td></tr><tr><td>3</td><td>Closing soon (last date in ≤ 3 days)</td><td>urgent, high click rate</td></tr><tr><td>4</td><td>Exam countdown + Talathi / Police / ZP status cards</td><td>Maharashtra searches</td></tr><tr><td>5</td><td>Advert (labelled "जाहिरात")</td><td>after the first useful content</td></tr><tr><td>6</td><td>Districts · results · admit cards</td><td>second-level tasks</td></tr><tr><td>7</td><td>WhatsApp/Telegram · Battle · library</td><td>engagement, lower down</td></tr><tr><td>8</td><td>FAQ + footer</td><td>SEO and trust</td></tr></table></div>
 <p><span class="lbl">Done when.</span> At 1440×900 the first job card is visible without scrolling or after one scroll; at 390×844 it is within the first 2 screens.</p>
 </div>
 
@@ -191,6 +241,9 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 </div>
 <p>The rendered page has 9,919 words and is 57,311 px tall on a phone: all active jobs are rendered at once. Job titles are cut ("Office of the Deputy Commissioner: …"), so the post name is hidden. The status badges mix "Active" and "Open".</p>
 <p><span class="lbl">Fix.</span> Put search + filters directly under the H1, then the list. Move the WhatsApp/Telegram blocks below the first 10 jobs. Paginate at 20–24 jobs: <code>/jobs?page=2</code> with a self canonical and its own title ("… – Page 2"), real <code>&lt;a href&gt;</code> links (not only "load more"). Show 2 lines of title instead of 1 and put the post name first. Use one status word.</p>
+<div class="ex"><h4>💡 Example: job card and pagination</h4><div class="ba"><div class="bad"><b class="t">Card now</b><b>Office of the Deputy Commissioner: …</b><br>26 posts in one notification · 83 vacancies<br>Ri Bhoi · <i>Active</i></div><div class="good"><b class="t">Card suggested</b><b>Deputy Commissioner Office, Ri Bhoi – 26 posts (83 vacancies)</b><br>Graduate · last date <b>31 Dec (today)</b><br><span class="chip">Open</span> <span class="btn">View</span></div></div><pre>/jobs           → canonical /jobs,        title "Government Jobs 2026 – Latest Sarkari Naukri"
+/jobs?page=2    → canonical /jobs?page=2, title "Government Jobs 2026 – Page 2 | SearchSarkariNaukri"
+&lt;nav aria-label="Pages"&gt;&lt;a href="/jobs?page=2"&gt;2&lt;/a&gt; &lt;a href="/jobs?page=3"&gt;3&lt;/a&gt; … &lt;a href="/jobs?page=2"&gt;Next →&lt;/a&gt;&lt;/nav&gt;</pre></div>
 <p><span class="lbl">Done when.</span> First job card visible in the first phone screen; /jobs under 8,000 px on a phone; <code>/jobs?page=2</code> has canonical <code>/jobs?page=2</code>.</p>
 </div>
 
@@ -207,6 +260,8 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <tr><td>Also</td><td>Number not formatted (35600); English description with Marathi labels ("महत्त्वाच्या तारखा", FAQ in Marathi) while <code>lang="en-IN"</code>.</td></tr>
 </table>
 <p><span class="lbl">Fix.</span> H1 template: <code>{Organisation short name} {Post} Recruitment {year} – {posts formatted} Posts</code> (Marathi pages: <code>… भरती {year} – {posts} पदे</code>), same as the live title logic. Add a key-facts box in the first screen: last date (with days left), posts, qualification, age, and two buttons (Apply online, Official notification PDF). On phones, a sticky bottom bar with "Last date 3 Feb 2027 · Apply" replaces the community bar.</p>
+<div class="ex"><h4>💡 Example: job 11201 with a clear heading and a key-facts box</h4><div class="ba"><div class="bad"><b class="t">H1 now</b><i>Recruitment Notification: Railway Recruitment Board hiring 35600 Group D Level 1 2027</i></div><div class="good"><b class="t">H1 suggested</b><b>RRB Group D Level 1 Recruitment 2027 – 35,600 Posts</b><br>Marathi page: <b>RRB ग्रुप D लेव्हल 1 भरती 2027 – 35,600 पदे</b></div></div><table><tr><th colspan="2">Key-facts box (first screen)</th></tr><tr><td>Last date</td><td><b>3 Feb 2027</b> (34 days left)</td></tr><tr><td>Posts</td><td>35,600</td></tr><tr><td>Qualification</td><td>10th pass or ITI certificate</td></tr><tr><td>Recruiter</td><td>Railway Recruitment Board</td></tr><tr><td colspan="2"><span class="btn">Apply online →</span> <span class="btn o">Official notification (PDF)</span></td></tr></table><pre>const title = `${org.short} ${post} Recruitment ${year} – ${posts.toLocaleString("en-IN")} Posts`;
+// mr: `${org.short} ${postMr} भरती ${year} – ${posts.toLocaleString("en-IN")} पदे`</pre><p>See the phone mockup "Job page" in the section <b>Improvement ideas</b>.</p></div>
 <p><span class="lbl">Done when.</span> At 390×844 the last date and the Apply button are visible without scrolling; H1 ≤ 70 characters; numbers use separators (35,600 / ३५,६००).</p>
 </div>
 
@@ -217,6 +272,10 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <div class="grid"><figure style="flex:.5"><img src="screenshots/exams_mobile_00.jpg"><figcaption>/exams with Marathi selected: content in English.</figcaption></figure>
 <figure style="flex:.5"><img src="screenshots/districts_mobile_00.jpg"><figcaption>/districts: English, long generic text before any district.</figcaption></figure></div>
 <p><span class="lbl">Fix.</span> Decide per route: either the page follows the toggle (translate the template strings via i18next) or the toggle is hidden on English-only pages. Set <code>&lt;html lang&gt;</code> from the language of the main content (SSN-05 logic). Use one digit system per page; put a space and the unit in the countdown ("29 दिवस 10 तास").</p>
+<div class="ex"><h4>💡 Example: one language per page</h4><div class="ba"><div class="bad"><b class="t">Now</b>Marathi page with <i>"Featured Sarkari Openings 2026"</i>, <i>"Get Job Updates →"</i>, cookie bar in English; countdown <i>"29दि10ता38मि"</i>; "१०वी" next to "848"</div><div class="good"><b class="t">Suggested</b><b>"प्रमुख सरकारी भरती 2027"</b>, <b>"नोकरी अपडेट मिळवा →"</b>; cookie bar: <b>"नकार · फक्त Analytics · सर्व स्वीकारा"</b>; countdown <b>"29 दिवस 10 तास"</b>; one digit system per page</div></div><pre>&lt;h2&gt;{t("home.featured", { year })}&lt;/h2&gt;
+// en.json: "featured": "Featured Sarkari Openings {{year}}"
+// mr.json: "featured": "प्रमुख सरकारी भरती {{year}}"
+document.documentElement.lang = contentLang === "mr" ? "mr-IN" : "en-IN";</pre></div>
 <p><span class="lbl">Done when.</span> With "मर" selected, header, buttons, cookie bar and headings on the 10 main pages are Marathi, and lang = mr-IN on those pages.</p>
 </div>
 
@@ -225,6 +284,10 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <div class="grid"><figure style="flex:.45"><img src="screenshots/calendar_mobile_00.jpg"><figcaption>"Exam Calendar 2026", but every upcoming date is in 2027.</figcaption></figure>
 <div style="flex:1"><p>Same on "Government Exams 2026", "Popular Government Exams 2026", "Featured Sarkari Openings 2026", the H1s of /jobs, /admit-cards and /results.</p>
 <p><span class="lbl">Fix.</span> Use the India-date year helper from the release (SSN-12) for every heading and title, and for the calendar use the year of the listed events ("Exam Calendar 2027"). Keep exam names with their own year (e.g. "SSC CGL 2026").</p>
+<div class="ex"><h4>💡 Example: year helper</h4><pre>export const indiaYear = () =&gt;
+  Number(new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", year: "numeric" }).format(new Date()));
+// calendar heading = year of the first upcoming event
+const calYear = upcoming[0]?.date.getFullYear() ?? indiaYear();</pre><div class="ba"><div class="bad"><b class="t">Now</b>"📅 Exam Calendar 2026" over SSC GD 2027 and UPSC Prelims 23 May 2027</div><div class="good"><b class="t">Suggested</b>"Exam Calendar 2027 – All Government Exam Dates"</div></div></div>
 <p><span class="lbl">Done when.</span> On 1 Jan 2027 every generic heading shows 2027 without a deploy; no generic heading says a year different from its content.</p></div></div>
 </div>
 
@@ -240,6 +303,15 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <tr><td>/districts, /exams, /districts/nanded/talathi</td><td>one block parses with no top-level <code>@type</code></td><td>give every block a <code>@type</code> (or use <code>@graph</code>)</td></tr>
 <tr><td>/battle</td><td>robots lacks <code>max-snippet:-1</code> (other pages have it)</td><td>use the shared robots default</td></tr>
 </table>
+<div class="ex"><h4>💡 Example: JSON-LD for /exams/mpsc-rajyaseva</h4><pre>{"@context":"https://schema.org","@graph":[
+ {"@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://www.searchsarkarinaukri.com/"},
+   {"@type":"ListItem","position":2,"name":"Exams","item":"https://www.searchsarkarinaukri.com/exams"},
+   {"@type":"ListItem","position":3,"name":"MPSC Rajyaseva"}]},
+ {"@type":"WebPage","@id":"https://www.searchsarkarinaukri.com/exams/mpsc-rajyaseva#webpage",
+  "name":"MPSC Rajyaseva (State Services) – Syllabus, Pattern","inLanguage":"en-IN",
+  "about":{"@id":"https://www.searchsarkarinaukri.com/department/mpsc#org"},
+  "isPartOf":{"@id":"https://www.searchsarkarinaukri.com/#website"}}]}</pre></div>
 <p><span class="lbl">Done when.</span> Rich Results / Schema Markup Validator: 0 errors on the 6 pages above; every JSON-LD block has an @type.</p>
 </div>
 
@@ -250,6 +322,7 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <div style="flex:1"><p>854 books are listed, served from <code>www.searchsarkarinaukri.com/uploads/books/…</code>. Titles include books that appear to be commercially published (e.g. "An Era of Darkness", "Ancient India – R S Sharma"). We have not checked the rights of each file.</p>
 <p><span class="lbl">Risk.</span> Copyright complaints can remove pages from Google, and pages with uploads of others' books weaken trust signals for a job-information site.</p>
 <p><span class="lbl">Fix.</span> Keep only files the site may share: own notes, government publications, official past papers, public-domain works. For each: author, source, licence line. Remove or noindex the rest until checked. Add the author to every card.</p>
+<div class="ex"><h4>💡 Example: library card with source and licence</h4><div class="ba"><div class="bad"><b class="t">Card now</b><b>An Era Of Darkness</b><br>लेखक उपलब्ध नाही · 7.6 MB<br><span class="btn">वाचा</span> ⬇</div><div class="good"><b class="t">Card suggested</b><b>MPSC राज्यसेवा पूर्व परीक्षा – मागील प्रश्नपत्रिका</b><br>स्रोत: mpsc.gov.in (अधिकृत) · PDF · शेअर करण्यास परवानगी तपासली<br><span class="btn">वाचा</span> ⬇</div></div></div>
 <p><span class="lbl">Done when.</span> Every listed book has an author and a source/licence line; the owner has signed off the list.</p></div></div>
 </div>
 
@@ -264,7 +337,8 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <tr><td>Emoji in H1</td><td>"📅 Exam Calendar 2026"</td><td>move the emoji out of the H1 (decorative <code>aria-hidden</code> span)</td></tr>
 </table>
 <div class="grid"><figure style="flex:.45"><img src="screenshots/eligibility_mobile_00.jpg"><figcaption>/eligibility-checker: selects have visible text but no programmatic label; the explanatory text from the release (SSN-06) is missing.</figcaption></figure>
-<div style="flex:1"><p><span class="lbl">Done when.</span> Lighthouse Accessibility ≥ 90 on home, /jobs, a job page and /eligibility-checker at phone size; axe shows 0 "label" and 0 "target-size" violations.</p></div></div>
+<div style="flex:1"><div class="ex"><h4>💡 Example: label and tap target</h4><div class="ba"><div class="bad"><b class="t">Now</b><code>&lt;input type="text" placeholder="टाइप करा: 'पुण्यात १२वी पास नोकऱ्या'"&gt;</code><br>exam chips 20 px high</div><div class="good"><b class="t">Suggested</b><code>&lt;label for="q" class="sr-only"&gt;नोकरी शोधा&lt;/label&gt;</code><br><code>&lt;input id="q" type="search" placeholder="उदा. पुण्यात १२वी पास नोकऱ्या"&gt;</code><br><code>.chip{min-height:44px;padding:10px 14px}</code></div></div></div>
+<p><span class="lbl">Done when.</span> Lighthouse Accessibility ≥ 90 on home, /jobs, a job page and /eligibility-checker at phone size; axe shows 0 "label" and 0 "target-size" violations.</p></div></div>
 </div>
 
 <!-- SSN-32 -->
@@ -274,10 +348,102 @@ curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag            
 <li><code>GET https://lyfprojects.com/apple-touch-icon.png</code> → 404 on every page (60 of 60 runs): one reference ignores the <code>/ss-new-ui/</code> base. Use <code>import.meta.env.BASE_URL</code> for every public asset path.</li>
 <li><code>/ss-new-ui/api/v1/analytics/visit</code> and <code>/showcase/1/seen</code> → 403 (20 runs). Staging only; confirm these calls are allowed on production.</li>
 </ul>
+<div class="ex"><h4>💡 Example: base-aware asset path</h4><div class="ba"><div class="bad"><b class="t">Now</b><code>href="/apple-touch-icon.png"</code> (hard-coded root path)</div><div class="good"><b class="t">Suggested</b><code>href={`${import.meta.env.BASE_URL}apple-touch-icon.png`}</code> → works on /ss-new-ui/ and on /</div></div></div>
 <p><span class="lbl">Done when.</span> The browser console shows no 4xx on home, /jobs and a job page.</p>
 </div>
 
 <!-- CHECKLIST -->
+<h2 class="pb">Improvement ideas (beyond the errors)</h2>
+<p>These are not bugs. They are suggestions to make the new UI faster to use, easier to trust and stronger in Google and AI search. Each one has an example. The phone mockups below show the suggested layouts; they are drawn with simple boxes, not final design. Jobs shown in them are taken from the staging pages; the counts in filters are placeholders.</p>
+
+<div class="phones">
+<div><div class="phone">
+ <div class="ph-h"><span>SearchSarkariNaukri</span><span>EN | मर ☰</span></div>
+ <div class="blk"><b style="font-size:9pt">तुमची सरकारी नोकरी लवकर मिळवा</b><br>
+  <div class="blk" style="background:#fff">🔍 उदा. पुण्यात १२वी पास नोकऱ्या</div>
+  <span class="chip">सर्व 848</span><span class="chip">केंद्र 105</span><span class="chip">रेल्वे 126</span><span class="chip">पोलीस 41</span></div>
+ <div class="blk hi"><b>नवीन नोकऱ्या (आज 3)</b><br>
+  • RRB ग्रुप D भरती 2027 – 35,600 पदे · 3 Feb<br>
+  • NALCO भरती 2027 – 51 पदे<br>
+  • SNDT विद्यापीठ – 2 पदे · 2 Jan<br>
+  <span class="btn o">सर्व नोकऱ्या पहा →</span></div>
+ <div class="blk"><b>⏰ शेवटची तारीख जवळ</b><br>3 नोकऱ्या आज बंद</div>
+ <div class="blk"><b>तलाठी भरती 2026</b> · 1,840 पदे · पूर्व परीक्षा 24 Jan 2027</div>
+ <div class="stk"><span>WhatsApp · Telegram</span><span>✕</span></div>
+</div><div class="pcap">1 · Home: jobs in the first two screens</div></div>
+
+<div><div class="phone">
+ <div class="ph-h"><span>‹ Jobs</span><span>♡ ⤴</span></div>
+ <b style="font-size:9pt">RRB Group D Level 1 Recruitment 2027 – 35,600 Posts</b>
+ <div class="blk hi">
+  <table style="font-size:7.2pt;margin:0"><tr><td>Last date</td><td><b>3 Feb 2027</b> · 34 days</td></tr><tr><td>Posts</td><td>35,600</td></tr><tr><td>Qualification</td><td>10th / ITI</td></tr><tr><td>Recruiter</td><td>Railway Recruitment Board</td></tr></table>
+  <span class="btn">Apply online →</span> <span class="btn o">Notice PDF</span></div>
+ <div class="blk"><b>In short:</b> RRB has 35,600 Group D Level 1 posts for 10th or ITI pass candidates. Apply on the official RRB website by 3 Feb 2027.</div>
+ <div class="blk">Eligibility · Age · Fees · Selection</div>
+ <div class="blk">Source: official notice · checked 31 Dec 2026</div>
+ <div class="stk"><span>Last date 3 Feb</span><span class="btn">Apply</span></div>
+</div><div class="pcap">2 · Job page: facts + Apply in screen 1</div></div>
+
+<div><div class="phone">
+ <div class="ph-h"><span>Government Jobs</span><span>☰</span></div>
+ <div class="blk" style="background:#fff">🔍 Search MPSC, Police Bharti…</div>
+ <span class="chip">⚙ Filters (2)</span><span class="chip">12th pass ✕</span><span class="chip">Pune ✕</span>
+ <p style="margin:3px 0">835 jobs · page 1 of 35</p>
+ <div class="blk"><b>Mumbai Mahanagarpalika – PGMO</b><br>8 posts · <span style="color:#b42318">closing soon</span></div>
+ <div class="blk"><b>MSSIDC Mumbai – Trainee, Trainer</b><br>32 posts · Graduate · 20 Jan</div>
+ <div class="blk"><b>Mahavitaran Wardha – Apprentice</b><br>ITI</div>
+ <p style="text-align:center;margin:3px 0">‹ 1 <b>2</b> 3 … 35 ›</p>
+ <div class="stk"><span>Sort: last date ▾</span><span>Filters</span></div>
+</div><div class="pcap">3 · /jobs: search + filters first, 24 per page</div></div>
+</div>
+
+<h3 style="margin-top:10px">A. Make jobs faster to find (UX)</h3>
+<div class="tip"><h3>1. Search that understands Marathi and short words</h3>
+<p>Many visitors type "पुणे 12वी", "police bharti nagpur" or "talathi". Match Marathi and English spellings and show suggestions as they type.</p>
+<div class="ex"><h4>💡 Example</h4>Typing <b>"पोलीस"</b> suggests: <span class="chip">Maharashtra Police Bharti</span> <span class="chip">पोलीस भरती नागपूर</span> <span class="chip">Police Constable 12th pass</span>. A synonym list (पोलीस = police, तलाठी = talathi, जिल्हा परिषद = ZP) covers most searches.</div></div>
+<div class="tip"><h3>2. Filters as a bottom sheet on phones</h3>
+<p>Qualification, district, department and last date in one sheet, with the result count on the button and the chosen filters as removable chips.</p>
+<div class="ex"><h4>💡 Example</h4><span class="btn">Show 23 jobs</span> · chips: <span class="chip">12th pass ✕</span> <span class="chip">Pune ✕</span>. Keep filters in the URL (<code>/jobs?qualification=12th&amp;district=pune</code>) so the page can be shared on WhatsApp; set those filtered URLs to <code>noindex, follow</code> except the curated hubs.</div></div>
+<div class="tip"><h3>3. One status system on every card</h3>
+<div class="ex"><h4>💡 Example</h4><span class="chip" style="border-color:#1a7f37;color:#1a7f37">Open</span> more than 3 days left · <span class="chip" style="border-color:#d9480f;color:#d9480f">Closing soon</span> 0–3 days · <span class="chip" style="border-color:#5b6472;color:#5b6472">Closed</span> after the last date (page stays, with links to similar open jobs). Replace "Active", "Open" and "Closes Today!" with these three.</div></div>
+<div class="tip"><h3>4. Save + reminder in one tap</h3>
+<p>The exam calendar already offers Google Calendar and .ics. Reuse that on job pages.</p>
+<div class="ex"><h4>💡 Example</h4>"♡ Save" opens: <span class="btn o">Add last date to Google Calendar</span> <span class="btn o">Remind me on WhatsApp 2 days before</span>.</div></div>
+
+<h3>B. Content people (and AI answers) can trust</h3>
+<div class="tip"><h3>5. Answer first, in two sentences</h3>
+<p>Google AI Overviews and ChatGPT quote short, factual summaries. Start every job and hub page with one.</p>
+<div class="ex"><h4>💡 Example (job 11201)</h4><i>"RRB Group D Level 1 Recruitment 2027 has 35,600 posts for 10th pass or ITI candidates. The last date to apply is 3 February 2027, on the official RRB website."</i></div></div>
+<div class="tip"><h3>6. Show the source and the date checked</h3>
+<div class="ex"><h4>💡 Example</h4>Under the key facts: <b>"स्रोत: अधिकृत जाहिरात (PDF) · माहिती तपासली: 31 Dec 2026"</b>. For Talathi: "Source: MPSC Advertisement 017/2026". This is the strongest trust signal for a job-information site and supports the "not a government website" disclaimer.</div></div>
+<div class="tip"><h3>7. District pages with data, not generic text</h3>
+<div class="ex"><h4>💡 Example</h4>
+<div class="ba"><div class="bad"><b class="t">Now</b>"Explore current government job opportunities in Pune across education, healthcare, administration…" (same pattern for every district)</div><div class="good"><b class="t">Suggested</b>"<b>Pune: 15 open government jobs.</b> {n} close this week. Biggest: {recruiter} ({posts} posts, {qualification})." + the list, filled from the database</div></div></div></div>
+<div class="tip"><h3>8. Marathi first for Maharashtra, English for central jobs</h3>
+<p>Maharashtra recruitments (MPSC, Police, ZP, Talathi, district jobs) are often searched in Marathi; central jobs (RRB, SSC, UPSC, banks) often in English. Confirm with the Search Console query report before switching defaults. Set the default language of each page by its topic and keep the toggle for the other.</p></div>
+
+<h3>C. SEO and GEO</h3>
+<div class="tip"><h3>9. Internal links from every job page</h3>
+<div class="ex"><h4>💡 Example (bottom of a Pune MPSC job)</h4><span class="chip">More MPSC jobs →</span> <span class="chip">Government jobs in Pune →</span> <span class="chip">12th pass jobs →</span> <span class="chip">MPSC exam calendar →</span>. Plain <code>&lt;a href&gt;</code> links to the hub pages, so Google and users reach them in one click.</div></div>
+<div class="tip"><h3>10. Closed jobs keep their page</h3>
+<div class="ex"><h4>💡 Example</h4>Banner: <b>"ही भरती बंद झाली (31 Dec 2026). याच विभागातील खुल्या नोकऱ्या:"</b> + 3 open jobs. Keep 200 + <code>noindex, follow</code> after the last date (as on live), remove JobPosting, keep links. Do not redirect closed jobs to the home page.</div></div>
+<div class="tip"><h3>11. Speed targets for the new UI</h3>
+<p>Not measured in this review. Suggested targets on a mid-range phone (Lighthouse mobile): LCP &lt; 2.5 s, CLS &lt; 0.1, INP &lt; 200 ms.</p>
+<div class="ex"><h4>💡 Example</h4>Hero and banners as WebP/AVIF with <code>width</code>/<code>height</code>; <code>loading="lazy"</code> on all images below the first screen (library covers, Battle banner, logos); load the chat widget and OneSignal after the first user interaction; preconnect only to origins used on the first screen.</div></div>
+
+<h3>D. Visual design</h3>
+<div class="tip"><h3>12. Fewer competing blocks per screen</h3>
+<p>The home page uses many colours, badges and buttons in every section. One accent colour per section, one primary button per card, and at least 16 px body text on phones make it calmer and easier to scan.</p>
+<div class="ex"><h4>💡 Example</h4>Job card: title (bold), one line of facts, one status chip, one "View" button. Move "Save", "Reminder" and "Mark applied" into the job page.</div></div>
+
+<h2>Suggested order of work</h2>
+<table>
+<tr><th>When</th><th>Do</th><th>IDs</th></tr>
+<tr><td>Week 1 (before any launch)</td><td>Merge with the 30 Dec release; one set of head tags; prerender + 404 plan</td><td>SSN-19, 20, 21</td></tr>
+<tr><td>Week 2</td><td>Phone bottom area; pop-ups; home order; /jobs pagination; job page facts box + Apply bar</td><td>SSN-22 to 26</td></tr>
+<tr><td>Week 3</td><td>Language, years, schema, accessibility, icon path; library list for owner sign-off</td><td>SSN-27 to 32</td></tr>
+<tr><td>After launch</td><td>Improvement ideas 1–12, one at a time, each measured in GA4 (apply_click, job_alert_signup) and Search Console</td><td>ideas</td></tr>
+</table>
 <h2 class="pb">Launch checklist for the new UI</h2>
 <table>
 <tr><th>#</th><th>Must be true before the new UI replaces the live site</th><th>Issue</th></tr>
