@@ -1,19 +1,19 @@
 ﻿id,priority,area,title,depends_on,status,done_date,verified_by
-SSN-01,P0 Critical,Schema,Add JobPosting JSON-LD to every active job page,,open,,
-SSN-02,P1 High,Redirects,Never reuse a job ID; old job URLs must not redirect to a different job,,open,,
-SSN-03,P1 High,Indexing,"Make department hubs indexable (Police Bharti, MPSC, etc.) and add them to the sitemap",,open,,
-SSN-04,P1 High,Duplicates,Merge duplicate job pages and block duplicates at publish time,SSN-02,open,,
-SSN-05,P1 High,Language,Set html lang from the page language (Marathi = mr-IN); hreflang only if separate URLs exist,,open,,
-SSN-06,P1 High,Content,Create the missing pages for high-intent searches,,open,,
-SSN-07,P1 High,Analytics,"Send conversion events to GA4 (apply, PDF download, WhatsApp join, alerts)",,open,,
+SSN-01,P0 Critical,Schema,Add JobPosting JSON-LD to every active job page,,done,2026-12-30,SEO team live check
+SSN-02,P1 High,Redirects,Never reuse a job ID; old job URLs must not redirect to a different job,,done,2026-12-30,SEO team live check
+SSN-03,P1 High,Indexing,"Make department hubs indexable (Police Bharti, MPSC, etc.) and add them to the sitemap",,done,2026-12-30,SEO team live check
+SSN-04,P1 High,Duplicates,Merge duplicate job pages and block duplicates at publish time,SSN-02,done,2026-12-30,SEO team live check
+SSN-05,P1 High,Language,Set html lang from the page language (Marathi = mr-IN); hreflang only if separate URLs exist,,done,2026-12-30,SEO team live check
+SSN-06,P1 High,Content,Create the missing pages for high-intent searches,,done,2026-12-30,SEO team live check
+SSN-07,P1 High,Analytics,"Send conversion events to GA4 (apply, PDF download, WhatsApp join, alerts)",,live - check GA4 DebugView,2026-12-30,
 SSN-08,P1 High,Homepage,Win generic searches: 'sarkari naukri' and 'sarkari job',SSN-10,open,,
 SSN-09,P2 Medium,URLs,Fix generic and repeated-word job slugs,SSN-02,open,,
 SSN-10,P2 Medium,Content quality,Publication gate: official source link + required fields + minimum useful content,,open,,
 SSN-11,P2 Medium,Indexing,Closed jobs: remove from sitemap the same day; 410 after 90 days,,open,,
-SSN-12,P2 Medium,Content,Replace hard-coded '2026' with the real year,,open,,
-SSN-13,P3 Low,Schema,Link the recruiting department entity properly,,open,,
-SSN-14,P2 Medium,Duplicates,/index.html duplicates the homepage; blog page 2 shows page 1,,open,,
+SSN-12,P2 Medium,Content,Replace hard-coded '2026' with the real year,,done,2026-12-30,SEO team live check
+SSN-13,P3 Low,Schema,Link the recruiting department entity properly,,done,2026-12-30,SEO team live check
+SSN-14,P2 Medium,Duplicates,/index.html duplicates the homepage; blog page 2 shows page 1,,done,2026-12-30,SEO team live check
 SSN-15,P3 Low,Redirects,Fix internal links to redirects and redirect errors,,open,,
-SSN-16,P3 Low,Schema,Remove the old SearchAction (sitelinks search box) markup,,open,,
-SSN-17,P3 Low,UI / mobile,Manifest link and mobile pop-up order,,open,,
-SSN-18,P3 Low,AI discovery,Add the Maharashtra hubs to /llms.txt,SSN-06,open,,
+SSN-16,P3 Low,Schema,Remove the old SearchAction (sitelinks search box) markup,,done,2026-12-30,SEO team live check
+SSN-17,P3 Low,UI / mobile,Manifest link and mobile pop-up order,,done,2026-12-30,SEO team live check
+SSN-18,P3 Low,AI discovery,Add the Maharashtra hubs to /llms.txt,SSN-06,done,2026-12-30,SEO team live check

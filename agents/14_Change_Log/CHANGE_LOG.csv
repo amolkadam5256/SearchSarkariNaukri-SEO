@@ -1,3 +1,16 @@
 date,task_id,area,url_or_template,change,done_by,verified_how,result
 2026-12-30,IDX-01,Robots,/robots.txt,"Allow all except /admin/ and /api/ (Allow /api/v1/og/); single Sitemap line",Developer,curl /robots.txt matched corrected file,PASS
 2026-12-30,IDX-12,Sitemap,/sitemap-jobs.xml,lastmod present on every job URL (820 of 820),Developer,curl count of <lastmod>,PASS
+2026-12-30,SSN-01,Schema,/jobs/*,JobPosting on 843 of 855 sitemap jobs (12 have no post name at source),Developer,sweep.py all sitemap jobs,PASS
+2026-12-30,SSN-02,Redirects,/jobs/*--4268 (67 mismatched URLs),Slug words checked; other job = 410,Developer,verify_fixes.sh,PASS
+2026-12-30,SSN-03,Indexing,/department/maharashtra-police /department/mpsc,Hubs indexable with content and in sitemap,Developer,verify_fixes.sh + spot.py,PASS
+2026-12-30,SSN-04,Duplicates,13 job pairs,Newer duplicate 301 to older job,Developer,sweep.py 13 of 13 redirects,PASS
+2026-12-30,SSN-05,Language,Marathi pages,html lang mr-IN on 205 job + 29 other pages; hreflang on one pair,Developer,sweep.py + spot.py,PASS
+2026-12-30,SSN-06,Content,/exams/talathi /department/zilla-parishad /maharashtra-sarkari-nokari /why-searchsarkarinaukri,4 new + 4 extended pages,Developer,spot.py (200 indexable in sitemap),PASS (facts not verified)
+2026-12-30,SSN-07,Tracking,site-wide gtag,4 GA4 events with 4 parameters,Developer,not verifiable from outside,PENDING GA4 DebugView
+2026-12-30,SSN-12,Titles,site-wide,Year from India date,Developer,verify_fixes.sh,PASS (recheck 1 Jan)
+2026-12-30,SSN-13,Schema,/department/*,GovernmentOrganization @id #org + sameAs,Developer,spot.py,PASS
+2026-12-30,SSN-14,Canonical,/index.html /blogs?page=N,301 to /; paged blog self canonical; bad page 404,Developer,verify_fixes.sh + sweep.py,PASS
+2026-12-30,SSN-16,Schema,site-wide,SearchAction removed,Developer,verify_fixes.sh,PASS
+2026-12-30,SSN-17,UI,site-wide,Manifest linked; one prompt at a time,Developer,verify_fixes.sh (manifest only),PASS (prompt UX not verified)
+2026-12-30,SSN-18,GEO,/llms.txt,10 Maharashtra links; 3 dead removed,Developer,verify_fixes.sh,PASS

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>New UI review: SearchSarkariNaukri staging (31 Dec 2026)</title>
+<style>
+@page{size:A4;margin:14mm 13mm 16mm}
+*{box-sizing:border-box}
+body{font:10.2pt/1.45 -apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;color:#1d2330;margin:0}
+h1{font-size:22pt;margin:0 0 4px;color:#003366}
+h2{font-size:15pt;color:#003366;border-bottom:2px solid #e8eef6;padding-bottom:4px;margin:20px 0 10px;break-after:avoid}
+h3{font-size:11.5pt;margin:0 0 6px;break-after:avoid}
+p{margin:4px 0 6px}
+small,.muted{color:#5b6472}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:9.2pt}
+th,td{border:1px solid #d9dfe8;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#f1f5fa}
+code{font:8.8pt ui-monospace,Menlo,monospace;background:#f3f5f8;padding:0 3px;border-radius:3px}
+pre{font:8.4pt/1.4 ui-monospace,Menlo,monospace;background:#f6f8fa;border:1px solid #e3e8ef;border-radius:6px;padding:7px 9px;white-space:pre-wrap;margin:5px 0}
+.cover{}
+.badge{display:inline-block;font-size:8.2pt;font-weight:700;padding:1px 7px;border-radius:10px;color:#fff;vertical-align:middle}
+.B{background:#b42318}.H{background:#d9480f}.M{background:#b7791f}.L{background:#4a6fa5}
+.cover td{padding:2.5px 6px}.verdict{background:#fff4f2;border:1px solid #f3c2bb;border-left:6px solid #b42318;padding:10px 12px;border-radius:6px;font-size:11pt}
+.ok{background:#f1fbf4;border:1px solid #bfe5cb;border-left:6px solid #1a7f37;padding:8px 12px;border-radius:6px}
+.issue{border:1px solid #dfe5ee;border-radius:8px;padding:10px 12px;margin:0 0 12px;break-inside:avoid}
+.issue.big{break-inside:auto}
+.grid{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.grid figure{margin:0;flex:1}
+figure img{width:100%;max-height:330px;object-fit:contain;object-position:left top;border:1px solid #cfd6e0;border-radius:4px;display:block}
+figcaption{font-size:8pt;color:#5b6472;margin-top:2px}
+.crop{overflow:hidden;border:1px solid #cfd6e0;border-radius:4px;position:relative}
+.crop img{position:absolute;border:0;border-radius:0}
+.kv td:first-child{width:26%;font-weight:600;background:#fafbfd}
+.pb{break-before:page}
+.lbl{font-weight:700;color:#003366}
+ul{margin:3px 0 6px 18px;padding:0} li{margin:1px 0}
+.foot{font-size:8pt;color:#8a93a1}
+</style></head><body>
+
+<!-- COVER -->
+<section class="cover">
+<div>
+<p class="muted" style="letter-spacing:.08em;text-transform:uppercase;font-size:9pt">SearchSarkariNaukri · New UI review for the developer</p>
+<h1>New UI (staging) review: SEO, UX, content and responsive</h1>
+<p style="font-size:11.5pt">Staging: <code>https://lyfprojects.com/ss-new-ui/</code> · compared with the live site <code>www.searchsarkarinaukri.com</code> after the 30 Dec 2026 SEO release.</p>
+<p class="muted">Tested 31 Dec 2026. Headless Chrome at 1440 px (desktop), 768 px (tablet) and 390 px (phone), plus a raw fetch as Googlebot. 20 page types × 3 screen sizes = 60 runs.</p>
+<div class="verdict" style="margin-top:18px"><b>Verdict: not ready to replace the live site.</b> The new UI was built from code older than the 30 Dec SEO release, so 9 fixes that are live today are missing on staging: department hubs are noindex again, the Talathi page is empty, 2 new pages return 404, and wrong Talathi facts are back. On phones, the bottom bar, two floating buttons and pop-ups cover content.</div>
+<h2 style="margin-top:12px">Summary</h2>
+<table style="font-size:8.6pt">
+<tr><th>ID</th><th>Issue</th><th>Area</th><th>Severity</th></tr>
+<tr><td>SSN-19</td><td>9 fixes from the 30 Dec release are missing (hubs, Talathi, lang, schema, llms.txt…)</td><td>SEO / content</td><td><span class="badge B">Blocker</span></td></tr>
+<tr><td>SSN-20</td><td>Every page has 2 meta descriptions, 2 og:url and 2 robots tags</td><td>SEO</td><td><span class="badge B">Blocker</span></td></tr>
+<tr><td>SSN-21</td><td>Googlebot gets the home page shell for every URL; unknown URLs answer 200</td><td>SEO / server</td><td><span class="badge B">Blocker at launch</span></td></tr>
+<tr><td>SSN-22</td><td>Phone: bottom bar and two floating buttons overlap each other and the text</td><td>Responsive / UI</td><td><span class="badge H">High</span></td></tr>
+<tr><td>SSN-23</td><td>Stacked pop-ups: cookie bar (35% of screen) then a "New jobs" modal (60%) that keeps returning</td><td>UX / SEO</td><td><span class="badge H">High</span></td></tr>
+<tr><td>SSN-24</td><td>Home page: the job list starts about 6,000 px down; an advert is the first block</td><td>UX / content</td><td><span class="badge H">High</span></td></tr>
+<tr><td>SSN-25</td><td>/jobs: first job only on the 3rd phone screen; page is 57,000 px long with no pages</td><td>UX / performance</td><td><span class="badge H">High</span></td></tr>
+<tr><td>SSN-26</td><td>Job page: long machine-made H1; last date and Apply not in the first screen</td><td>UX / SEO</td><td><span class="badge H">High</span></td></tr>
+<tr><td>SSN-27</td><td>Language mixed: Marathi selected, English content; mixed digits</td><td>Content / UI</td><td><span class="badge M">Medium</span></td></tr>
+<tr><td>SSN-28</td><td>Year labels: "2026" headings over 2027 dates (calendar, exams)</td><td>Content</td><td><span class="badge M">Medium</span></td></tr>
+<tr><td>SSN-29</td><td>Schema gaps: exam, eligibility, calendar and library pages have none</td><td>SEO</td><td><span class="badge M">Medium</span></td></tr>
+<tr><td>SSN-30</td><td>Digital library offers full PDFs of books that look commercially published</td><td>Content / legal</td><td><span class="badge M">Owner decision</span></td></tr>
+<tr><td>SSN-31</td><td>Accessibility: unlabelled fields, small tap targets, 11.5 px text</td><td>UI / a11y</td><td><span class="badge M">Medium</span></td></tr>
+<tr><td>SSN-32</td><td>Missing icon file and 403 API calls on staging</td><td>Tech</td><td><span class="badge L">Low</span></td></tr>
+</table>
+</div>
+<p class="foot">IDs continue the SSN task list (SSN-01 to SSN-18 = the 30 Dec fix pack). Every issue below has: where, screenshot, cause, fix and a "Done when" test.</p>
+</section>
+
+<!-- WHAT WORKS -->
+<h2 class="pb">What already works well (keep it)</h2>
+<div class="ok"><ul>
+<li><b>No sideways scrolling</b> on any of the 20 pages at 390 px or 768 px (page width = screen width on all 40 phone/tablet runs).</li>
+<li>All images have <code>alt</code>; no broken images; exactly one H1 on every page except /exams/talathi.</li>
+<li>Canonicals point to the production domain (<code>https://www.searchsarkarinaukri.com/…</code>), not to staging.</li>
+<li>Staging is kept out of Google: the server sends <code>X-Robots-Tag: noindex, nofollow</code> on every URL. Keep this on staging only.</li>
+<li>GA4 Consent Mode starts as "denied"; JobPosting is present on job pages (e.g. 11115, 11201).</li>
+<li>The design is clean: clear cards, good colour contrast on headings, a consistent header, a useful exam calendar with Google/.ics buttons.</li>
+</ul></div>
+
+<!-- SSN-19 -->
+<h2>SSN-19 · 9 fixes from the 30 Dec release are missing <span class="badge B">Blocker</span></h2>
+<div class="issue big">
+<p><span class="lbl">Cause.</span> The new UI branch starts from code older than the release of 30 Dec 2026. Everything below works on the live site today and is broken on staging.</p>
+<table>
+<tr><th>Task</th><th>Page / check</th><th>Live today</th><th>Staging</th></tr>
+<tr><td>SSN-03</td><td>/department/mpsc, /department/maharashtra-police, /department/zilla-parishad</td><td>index, follow; 940–1,300 words; official notice tables</td><td><b>noindex, follow</b>; 468–501 words; MPSC shows "0 Active Jobs"</td></tr>
+<tr><td>SSN-06</td><td>/exams/talathi</td><td>2,244 words, H1, own title</td><td><b>"Exam not found"</b>, no H1, home page title, 200 status</td></tr>
+<tr><td>SSN-06</td><td>/maharashtra-sarkari-nokari, /why-searchsarkarinaukri</td><td>200, indexable, in sitemap</td><td><b>404</b></td></tr>
+<tr><td>SSN-06</td><td>Talathi facts on the home page</td><td>1,840 posts; applications closed 29 Nov 2026; prelim 24 Jan 2027</td><td><b>1,539 posts; closed 10 Aug 2026; prelim 3 Jan 2027</b> (old, wrong)</td></tr>
+<tr><td>SSN-05</td><td><code>&lt;html lang&gt;</code> on Marathi pages (e.g. home, job 11115, library, contact)</td><td>mr-IN on 205 job + 29 other pages; hreflang pair</td><td><b>en-IN everywhere</b>; no hreflang</td></tr>
+<tr><td>SSN-12</td><td>"#1" claim</td><td>removed</td><td><b>"महाराष्ट्राचे #१ करियर प्लॅटफॉर्म"</b> badge in the hero</td></tr>
+<tr><td>SSN-13</td><td>Department entity in schema</td><td><code>…/department/maharashtra-police#org</code> + sameAs</td><td><b>missing</b></td></tr>
+<tr><td>SSN-14</td><td>/blogs?page=2 canonical</td><td>/blogs?page=2</td><td><b>/blogs</b></td></tr>
+<tr><td>SSN-16</td><td>SearchAction in WebSite schema</td><td>removed</td><td><b>back on the home page</b></td></tr>
+<tr><td>SSN-18</td><td>/llms.txt</td><td>10 Maharashtra links</td><td><b>0</b></td></tr>
+</table>
+<div class="grid">
+<figure><img src="screenshots/talathi_desktop_fold.jpg"><figcaption>/exams/talathi on staging: empty page, "Exam not found", but status 200.</figcaption></figure>
+<figure><img src="screenshots/home_desktop_05.jpg"><figcaption>Home (desktop): Talathi card shows old facts: 1,539 posts, closing 10 Aug 2026, prelim 3 Jan 2027.</figcaption></figure>
+</div>
+<div class="grid">
+<figure style="flex:.55"><img src="screenshots/dept-mpsc_mobile_00.jpg"><figcaption>/department/mpsc on staging: "0 Active Jobs", no notices, noindex.</figcaption></figure>
+<figure style="flex:1"><img src="screenshots/home_desktop_00.jpg"><figcaption>Home hero: "#१ करियर प्लॅटफॉर्म" badge is back (removed in SSN-12).</figcaption></figure>
+</div>
+<p><span class="lbl">Fix.</span> Rebase or merge the new-UI branch onto the current production branch (the 30 Dec release) and keep the release's server, data and SEO code. Do not re-apply the new UI over the old SEO components; port the new design into the current components (<code>&lt;SEO&gt;</code>, hub pages, Talathi page, lang logic, schema builders, llms.txt).</p>
+<p><span class="lbl">Done when.</span> <code>verify_fixes.sh</code> run against staging gives the same result as live, <b>22 PASS, 1 FAIL (SSN-09)</b>:</p>
+<pre>sed 's#https://www.searchsarkarinaukri.com#https://lyfprojects.com/ss-new-ui#' verify_fixes.sh &gt; verify_staging.sh
+bash verify_staging.sh      # expect: Total: 22 PASS, 1 FAIL</pre>
+<p class="muted">(Staging needs its own prerender for this test, see SSN-21.)</p>
+</div>
+
+<!-- SSN-20 -->
+<h2>SSN-20 · Duplicate head tags on every page <span class="badge B">Blocker</span></h2>
+<div class="issue">
+<table class="kv">
+<tr><td>Where</td><td>All 20 pages tested (rendered DOM, desktop and phone).</td></tr>
+<tr><td>What we saw</td><td>2 × <code>meta name="description"</code> (the first is always the home page text), 2 × <code>og:url</code> (the first is always <code>https://www.searchsarkarinaukri.com/</code>), 2 × <code>meta name="robots"</code>. Example /jobs: description 1 = "Sarkari Naukri 2026: latest government jobs, MPSC…", description 2 = "Find the latest Government Jobs 2026…".</td></tr>
+<tr><td>Why it matters</td><td>Google and social sites may take the first tag, so every page can show the home page description and share as the home page URL.</td></tr>
+<tr><td>Cause</td><td><code>index.html</code> hard-codes description, og:*, twitter:* tags; react-helmet-async adds per-route tags but cannot remove tags it did not create. (The file already explains this for canonical and robots; description and og/twitter were left in.)</td></tr>
+</table>
+<p><span class="lbl">Fix.</span> Remove the static <code>description</code>, <code>og:title/description/url/image</code> and <code>twitter:*</code> tags from <code>index.html</code>, or mark them <code>data-rh="true"</code> so Helmet replaces them. Every route already sets its own through <code>&lt;SEO&gt;</code>; the prerender keeps a server-side default for bots.</p>
+<pre>// browser console, on every route
+['meta[name=description]','meta[property="og:url"]','meta[name=robots]','link[rel=canonical]']
+  .map(s =&gt; s + ' = ' + document.querySelectorAll(s).length)   // each must be 1</pre>
+<p><span class="lbl">Done when.</span> Each of the 4 selectors returns 1 on home, /jobs, a job page, /exams, /department/mpsc and /blogs; og:url equals the canonical.</p>
+</div>
+
+<!-- SSN-21 -->
+<h2>SSN-21 · Googlebot gets the same shell for every URL <span class="badge B">Blocker at launch</span></h2>
+<div class="issue">
+<table class="kv">
+<tr><td>What we saw</td><td><code>curl -A Googlebot</code> on staging /jobs, a job page, /department/mpsc and a made-up URL all return the same 18 KB home page HTML, title "Sarkari Naukri 2026 — Latest Government Jobs in India", status <b>200</b>. Live returns each page's own title and JobPosting, and <b>404</b> for a made-up URL.</td></tr>
+<tr><td>Why it matters</td><td>If the new UI goes live without the prerender route, Google sees 1,400 copies of the home page and every wrong URL becomes a soft 404.</td></tr>
+</table>
+<p><span class="lbl">Fix.</span> At launch keep the nginx bot rule that sends crawlers to the Express prerender (<code>/__prerender</code>), and make the prerender return 404 for routes with no data (same as live). For a real pre-launch test, point a staging prerender at the new build. Do <b>not</b> copy the staging <code>X-Robots-Tag: noindex</code> header to production.</p>
+<pre>curl -s -A Googlebot -o /dev/null -w "%{http_code}\n" https://www.searchsarkarinaukri.com/this-page-does-not-exist   # 404
+curl -s -A Googlebot https://www.searchsarkarinaukri.com/jobs/…--11201 | grep -c '"JobPosting"'                    # ≥ 1
+curl -sI https://www.searchsarkarinaukri.com/ | grep -i x-robots-tag                                                  # nothing</pre>
+<p><span class="lbl">Done when.</span> The three commands above give 404, ≥1 and no output after the new UI is live.</p>
+</div>
+
+<!-- SSN-22 -->
+<h2 class="pb">SSN-22 · Phone: bottom bar and floating buttons overlap <span class="badge H">High</span></h2>
+<div class="issue">
+<p>On every page at 390 px, four fixed layers sit at the bottom: the "Join community" bar (390×94 px), the Battle button with a badge (58×58), the chat button with a badge, and a 390×293 px transparent overlay. The Battle button covers the bar's text ("Join co… Fr… Wh… Telegram"), and the chat button covers the Telegram button.</p>
+<div class="grid">
+<figure style="flex:1"><img src="screenshots/home_mobile_00.jpg" style="aspect-ratio:390/110;object-fit:cover;object-position:50% 100%"><figcaption>Zoom, bottom of the phone screen (home): text hidden under the Battle button; the chat button covers "Telegram".</figcaption></figure>
+<figure style="flex:.5"><img src="screenshots/jobs_mobile_02.jpg"><figcaption>Same on /jobs (every page).</figcaption></figure>
+</div>
+<p><span class="lbl">Fix.</span></p>
+<ul>
+<li>Allow at most one bottom element at a time. On job pages, show a sticky "Apply / last date" bar instead of the community bar (see SSN-26).</li>
+<li>When the bar is visible, move the floating buttons above it: <code>bottom: calc(var(--bar-h) + 12px + env(safe-area-inset-bottom))</code>, or hide the Battle button under 768 px.</li>
+<li>Below 420 px, show the bar as two buttons only (WhatsApp, Telegram) with no description text, and give it a close button that is remembered.</li>
+<li>Remove the 390×293 px overlay or give it <code>display:none</code> when not in use; it blocks nothing now (pointer-events: none) but adds a paint layer.</li>
+</ul>
+<p><span class="lbl">Done when.</span> At 360, 390 and 414 px no two fixed elements overlap (check the element boxes in DevTools), and all bar text is readable.</p>
+</div>
+
+<!-- SSN-23 -->
+<h2>SSN-23 · Stacked pop-ups cover the page <span class="badge H">High</span></h2>
+<div class="issue">
+<div class="grid">
+<figure><img src="screenshots/home_mobile_cookie.jpg"><figcaption>First screen on a phone: the cookie bar covers ~35% (in English on a Marathi page).</figcaption></figure>
+<figure><img src="screenshots/home_mobile_04.jpg"><figcaption>After scrolling: the "3 New Latest Jobs Added!" modal covers ~60%; it was still open on every later screen.</figcaption></figure>
+<figure><img src="screenshots/home_mobile_full.jpg" style="max-height:330px;object-fit:cover;object-position:top"><figcaption>Whole home page on a phone (25,769 px; top shown).</figcaption></figure>
+</div>
+<p><span class="lbl">Why.</span> Google demotes pages where an interstitial hides the main content on phones. The 30 Dec release (SSN-17) agreed: one prompt at a time, never over the heading or an Apply link.</p>
+<p><span class="lbl">Fix.</span> Translate the cookie bar to the page language and cap it at 25% of the screen height (smaller text, buttons in one row). Show the job-alert prompt only after the cookie choice, after 20 s or 50% scroll, once per session (<code>sessionStorage</code>), as a small bottom sheet (max 30% height) — never as a centred modal. Fix the wording: "3 New Latest Jobs Added!" → "3 new jobs added" / "३ नवीन नोकऱ्या".</p>
+<p><span class="lbl">Done when.</span> On a phone, at no point does any prompt cover more than 30% of the screen, and only one prompt is visible at a time.</p>
+</div>
+
+<!-- SSN-24 -->
+<h2>SSN-24 · Home page: jobs come too late <span class="badge H">High</span></h2>
+<div class="issue">
+<p>People come for the latest jobs. On desktop the job list ("नवीनतम सरकारी नोकऱ्या") starts on the 8th screen (~6,000 px); on a phone the page is 25,769 px long. Before it come: a third-party advert ("The Officer"), recruiter logos, daily test, Battle banner, digital library, WhatsApp block, a countdown, closing-soon, featured openings, Talathi and share sections.</p>
+<div class="grid">
+<figure><img src="screenshots/home_desktop_00.jpg"><figcaption>Desktop: an advert is the first block after the search.</figcaption></figure>
+<figure><img src="screenshots/home_desktop_07.jpg"><figcaption>Desktop: the main job list appears only here (screen 8).</figcaption></figure>
+</div>
+<p><span class="lbl">Fix.</span> Order: hero + search → <b>latest 10 jobs</b> (+ "all jobs" link) → closing soon → exam countdown → official sites → the rest. Put the advert after the first job block and label it "जाहिरात". Limit the home page to about 8 sections; move Battle, library and share blocks lower or to their own pages.</p>
+<p><span class="lbl">Done when.</span> At 1440×900 the first job card is visible without scrolling or after one scroll; at 390×844 it is within the first 2 screens.</p>
+</div>
+
+<!-- SSN-25 -->
+<h2>SSN-25 · /jobs: first job on the 3rd screen, no pagination <span class="badge H">High</span></h2>
+<div class="issue">
+<div class="grid">
+<figure><img src="screenshots/jobs_mobile_00.jpg"><figcaption>Screen 1: title + intro + WhatsApp block.</figcaption></figure>
+<figure><img src="screenshots/jobs_mobile_01.jpg"><figcaption>Screen 2: Telegram, search, filter text.</figcaption></figure>
+<figure><img src="screenshots/jobs_mobile_02.jpg"><figcaption>Screen 3: the first job card.</figcaption></figure>
+</div>
+<p>The rendered page has 9,919 words and is 57,311 px tall on a phone: all active jobs are rendered at once. Job titles are cut ("Office of the Deputy Commissioner: …"), so the post name is hidden. The status badges mix "Active" and "Open".</p>
+<p><span class="lbl">Fix.</span> Put search + filters directly under the H1, then the list. Move the WhatsApp/Telegram blocks below the first 10 jobs. Paginate at 20–24 jobs: <code>/jobs?page=2</code> with a self canonical and its own title ("… – Page 2"), real <code>&lt;a href&gt;</code> links (not only "load more"). Show 2 lines of title instead of 1 and put the post name first. Use one status word.</p>
+<p><span class="lbl">Done when.</span> First job card visible in the first phone screen; /jobs under 8,000 px on a phone; <code>/jobs?page=2</code> has canonical <code>/jobs?page=2</code>.</p>
+</div>
+
+<!-- SSN-26 -->
+<h2 class="pb">SSN-26 · Job page: heading and key facts <span class="badge H">High</span></h2>
+<div class="issue">
+<div class="grid">
+<figure><img src="screenshots/job-detail_mobile_00.jpg"><figcaption>Screen 1 (job 11201): long H1, buttons, but no last date, no posts and no Apply.</figcaption></figure>
+<figure><img src="screenshots/job-detail_mobile_01.jpg"><figcaption>Screen 2: the last date and the Apply button appear only here.</figcaption></figure>
+</div>
+<table class="kv">
+<tr><td>H1 now (staging)</td><td>Recruitment Notification: Railway Recruitment Board hiring 35600 Group D Level 1 2027</td></tr>
+<tr><td>Title on live</td><td>RRB Group D Level 1 Recruitment 2027 – 35,600 Posts | SSN</td></tr>
+<tr><td>Also</td><td>Number not formatted (35600); English description with Marathi labels ("महत्त्वाच्या तारखा", FAQ in Marathi) while <code>lang="en-IN"</code>.</td></tr>
+</table>
+<p><span class="lbl">Fix.</span> H1 template: <code>{Organisation short name} {Post} Recruitment {year} – {posts formatted} Posts</code> (Marathi pages: <code>… भरती {year} – {posts} पदे</code>), same as the live title logic. Add a key-facts box in the first screen: last date (with days left), posts, qualification, age, and two buttons (Apply online, Official notification PDF). On phones, a sticky bottom bar with "Last date 3 Feb 2027 · Apply" replaces the community bar.</p>
+<p><span class="lbl">Done when.</span> At 390×844 the last date and the Apply button are visible without scrolling; H1 ≤ 70 characters; numbers use separators (35,600 / ३५,६००).</p>
+</div>
+
+<!-- SSN-27 / 28 -->
+<h2>SSN-27 · Mixed language and digits <span class="badge M">Medium</span></h2>
+<div class="issue">
+<p>Marathi ("मर") is the selected language, but /jobs, /exams, /districts, job pages and the cookie bar are in English; the home page mixes "Featured Sarkari Openings 2026" with Marathi sections. Digits are mixed: "१०वी" next to "848", and the countdown reads "29दि10ता38मि".</p>
+<div class="grid"><figure style="flex:.5"><img src="screenshots/exams_mobile_00.jpg"><figcaption>/exams with Marathi selected: content in English.</figcaption></figure>
+<figure style="flex:.5"><img src="screenshots/districts_mobile_00.jpg"><figcaption>/districts: English, long generic text before any district.</figcaption></figure></div>
+<p><span class="lbl">Fix.</span> Decide per route: either the page follows the toggle (translate the template strings via i18next) or the toggle is hidden on English-only pages. Set <code>&lt;html lang&gt;</code> from the language of the main content (SSN-05 logic). Use one digit system per page; put a space and the unit in the countdown ("29 दिवस 10 तास").</p>
+<p><span class="lbl">Done when.</span> With "मर" selected, header, buttons, cookie bar and headings on the 10 main pages are Marathi, and lang = mr-IN on those pages.</p>
+</div>
+
+<h2>SSN-28 · "2026" headings over 2027 content <span class="badge M">Medium</span></h2>
+<div class="issue">
+<div class="grid"><figure style="flex:.45"><img src="screenshots/calendar_mobile_00.jpg"><figcaption>"Exam Calendar 2026", but every upcoming date is in 2027.</figcaption></figure>
+<div style="flex:1"><p>Same on "Government Exams 2026", "Popular Government Exams 2026", "Featured Sarkari Openings 2026", the H1s of /jobs, /admit-cards and /results.</p>
+<p><span class="lbl">Fix.</span> Use the India-date year helper from the release (SSN-12) for every heading and title, and for the calendar use the year of the listed events ("Exam Calendar 2027"). Keep exam names with their own year (e.g. "SSC CGL 2026").</p>
+<p><span class="lbl">Done when.</span> On 1 Jan 2027 every generic heading shows 2027 without a deploy; no generic heading says a year different from its content.</p></div></div>
+</div>
+
+<!-- SSN-29 -->
+<h2>SSN-29 · Structured-data gaps <span class="badge M">Medium</span></h2>
+<div class="issue">
+<table>
+<tr><th>Page</th><th>JSON-LD now</th><th>Add</th></tr>
+<tr><td>/exams/mpsc-rajyaseva (all exam pages)</td><td>none</td><td>BreadcrumbList + WebPage (about: the exam body as GovernmentOrganization @id); FAQPage only if the FAQ is visible</td></tr>
+<tr><td>/eligibility-checker</td><td>none</td><td>BreadcrumbList + WebApplication (free, applicationCategory "EducationalApplication")</td></tr>
+<tr><td>/exam-calendar</td><td>none</td><td>BreadcrumbList + ItemList of the listed exams (name, date, link)</td></tr>
+<tr><td>/digital-library</td><td>none</td><td>BreadcrumbList + CollectionPage (after SSN-30)</td></tr>
+<tr><td>/districts, /exams, /districts/nanded/talathi</td><td>one block parses with no top-level <code>@type</code></td><td>give every block a <code>@type</code> (or use <code>@graph</code>)</td></tr>
+<tr><td>/battle</td><td>robots lacks <code>max-snippet:-1</code> (other pages have it)</td><td>use the shared robots default</td></tr>
+</table>
+<p><span class="lbl">Done when.</span> Rich Results / Schema Markup Validator: 0 errors on the 6 pages above; every JSON-LD block has an @type.</p>
+</div>
+
+<!-- SSN-30 -->
+<h2 class="pb">SSN-30 · Digital library: rights of the PDFs <span class="badge M">Owner decision</span></h2>
+<div class="issue">
+<div class="grid"><figure style="flex:.45"><img src="screenshots/library_mobile_03.jpg"><figcaption>Library offers "Read" and "Download" for full books, many with "लेखक उपलब्ध नाही" (author not given).</figcaption></figure>
+<div style="flex:1"><p>854 books are listed, served from <code>www.searchsarkarinaukri.com/uploads/books/…</code>. Titles include books that appear to be commercially published (e.g. "An Era of Darkness", "Ancient India – R S Sharma"). We have not checked the rights of each file.</p>
+<p><span class="lbl">Risk.</span> Copyright complaints can remove pages from Google, and pages with uploads of others' books weaken trust signals for a job-information site.</p>
+<p><span class="lbl">Fix.</span> Keep only files the site may share: own notes, government publications, official past papers, public-domain works. For each: author, source, licence line. Remove or noindex the rest until checked. Add the author to every card.</p>
+<p><span class="lbl">Done when.</span> Every listed book has an author and a source/licence line; the owner has signed off the list.</p></div></div>
+</div>
+
+<!-- SSN-31 -->
+<h2>SSN-31 · Accessibility and tap targets <span class="badge M">Medium</span></h2>
+<div class="issue">
+<table>
+<tr><th>Check</th><th>Found</th><th>Fix</th></tr>
+<tr><td>Form fields without a label</td><td>Home search, /jobs search, blog search + sort, contact form (4 fields), eligibility age + 4 selects, job comment box</td><td><code>&lt;label for&gt;</code> or <code>aria-label</code> on each; placeholder is not a label</td></tr>
+<tr><td>Tap targets under 24 px</td><td>20–75 per page on phones; /exams 100 (exam chips, "+1 more")</td><td>min 44×44 px hit area (<code>padding</code> or <code>::after</code> overlay); 8 px gap between chips</td></tr>
+<tr><td>Text under 12 px</td><td>11.5 px in footer link descriptions and cards on every page; library cards (47 items)</td><td>min 12 px for meta text, 14–16 px for body</td></tr>
+<tr><td>Emoji in H1</td><td>"📅 Exam Calendar 2026"</td><td>move the emoji out of the H1 (decorative <code>aria-hidden</code> span)</td></tr>
+</table>
+<div class="grid"><figure style="flex:.45"><img src="screenshots/eligibility_mobile_00.jpg"><figcaption>/eligibility-checker: selects have visible text but no programmatic label; the explanatory text from the release (SSN-06) is missing.</figcaption></figure>
+<div style="flex:1"><p><span class="lbl">Done when.</span> Lighthouse Accessibility ≥ 90 on home, /jobs, a job page and /eligibility-checker at phone size; axe shows 0 "label" and 0 "target-size" violations.</p></div></div>
+</div>
+
+<!-- SSN-32 -->
+<h2>SSN-32 · Console errors on staging <span class="badge L">Low</span></h2>
+<div class="issue">
+<ul>
+<li><code>GET https://lyfprojects.com/apple-touch-icon.png</code> → 404 on every page (60 of 60 runs): one reference ignores the <code>/ss-new-ui/</code> base. Use <code>import.meta.env.BASE_URL</code> for every public asset path.</li>
+<li><code>/ss-new-ui/api/v1/analytics/visit</code> and <code>/showcase/1/seen</code> → 403 (20 runs). Staging only; confirm these calls are allowed on production.</li>
+</ul>
+<p><span class="lbl">Done when.</span> The browser console shows no 4xx on home, /jobs and a job page.</p>
+</div>
+
+<!-- CHECKLIST -->
+<h2 class="pb">Launch checklist for the new UI</h2>
+<table>
+<tr><th>#</th><th>Must be true before the new UI replaces the live site</th><th>Issue</th></tr>
+<tr><td>1</td><td><code>verify_fixes.sh</code> against the new build: 22 PASS, 1 FAIL (SSN-09) — same as live</td><td>SSN-19</td></tr>
+<tr><td>2</td><td>One description / og:url / robots / canonical per page</td><td>SSN-20</td></tr>
+<tr><td>3</td><td>Googlebot gets the prerendered page; unknown URL = 404; no staging noindex header in production</td><td>SSN-21</td></tr>
+<tr><td>4</td><td>No overlapping fixed elements at 360–414 px; one prompt at a time, ≤30% of the screen</td><td>SSN-22, 23</td></tr>
+<tr><td>5</td><td>First job card within 2 phone screens on home and in the first screen on /jobs; Apply + last date in the first screen of a job page</td><td>SSN-24, 25, 26</td></tr>
+<tr><td>6</td><td>Talathi facts = official notice (1,840 posts; prelim 24 Jan 2027)</td><td>SSN-19</td></tr>
+<tr><td>7</td><td>Lighthouse (phone): Accessibility ≥ 90, CLS &lt; 0.1 on home, /jobs, job page</td><td>SSN-31</td></tr>
+<tr><td>8</td><td>After launch: crawl all sitemap URLs: 200, one H1, self canonical, no noindex on sitemap pages (same check as the 30 Dec release)</td><td>all</td></tr>
+</table>
+
+<h2>Pages and sizes tested</h2>
+<table>
+<tr><th>Page</th><th>Words</th><th>Phone height</th><th>H1</th><th>lang</th><th>Robots (route)</th></tr>
+<tr><td>/</td><td>3,610</td><td>25,769 px</td><td>1</td><td>en-IN (Marathi page)</td><td>index</td></tr>
+<tr><td>/jobs</td><td>9,919</td><td>57,311 px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/jobs/…--11201</td><td>895</td><td>6,699 px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/districts</td><td>5,763</td><td>35,355 px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/districts/nanded/talathi</td><td>2,981</td><td>22,476 px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/exams</td><td>3,814</td><td>23,817 px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/exams/mpsc-rajyaseva</td><td>1,221</td><td>9,826 px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/exams/talathi</td><td>337</td><td>—</td><td><b>0</b></td><td>en-IN</td><td>(none)</td></tr>
+<tr><td>/department/mpsc</td><td>468</td><td>2,793 px</td><td>1</td><td>en-IN</td><td><b>noindex</b></td></tr>
+<tr><td>/admit-cards · /results · /news · /blogs</td><td>1,497 · 2,042 · 946 · 1,185</td><td>4.8k–15.6k px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/eligibility-checker · /exam-calendar · /digital-library</td><td>492 · 1,064 · 685</td><td>2.7k–7.5k px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/about · /contact · /battle</td><td>513 · 361 · 1,601</td><td>2.1k–14.2k px</td><td>1</td><td>en-IN</td><td>index</td></tr>
+<tr><td>/maharashtra-sarkari-nokari · /why-searchsarkarinaukri</td><td colspan="5"><b>404 on staging</b> (live: 200)</td></tr>
+</table>
+<p class="muted">Method: headless Chrome 1440×900, 768×1024, 390×844 (mobile emulation); 6 s wait for the app to render; screenshots before and after declining cookies; checks of the rendered DOM (tags, schema, overflow, tap targets, font size, labels) and of the raw HTML as Googlebot. Not tested: logged-in pages, real devices, Lighthouse speed scores, Search Console (staging is noindex).</p>
+</body></html>
